@@ -34,8 +34,38 @@ REQUIRED_COLUMNS = ["sale_date", "ml_status", "sku", "listing_type", "units"]
 class MlSaleImport(models.Model):
     _name = "ml.sale.import"
     _inherit = ["ml.import.mixin"]
-    _description = "Mercado Livre Sales Import"
+    _description = "Sales Import"
     _order = "date_from desc, id desc"
+
+    marketplace_id = fields.Many2one(
+        "ml.marketplace",
+        required=True,
+        default=lambda self: self.env.ref(
+            "ml_sales_profit.marketplace_mercado_livre", raise_if_not_found=False
+        ),
+        ondelete="restrict",
+    )
+    import_marketplace_id = fields.Many2one(
+        "ml.marketplace", compute="_compute_import_marketplace_id"
+    )
+    reporting_month = fields.Char(compute="_compute_reporting_month", store=True)
+
+    def _compute_import_marketplace_id(self):
+        for batch in self:
+            batch.import_marketplace_id = self.env.ref(
+                "ml_sales_profit.marketplace_mercado_livre"
+            )
+
+    @api.depends("date_from", "date_to")
+    def _compute_reporting_month(self):
+        for batch in self:
+            batch.reporting_month = (
+                batch.date_from.strftime("%m/%Y")
+                if batch.date_from
+                and batch.date_to
+                and batch.date_from.strftime("%Y-%m") == batch.date_to.strftime("%Y-%m")
+                else False
+            )
 
     line_ids = fields.Many2many(
         comodel_name="ml.sale.line",
@@ -120,7 +150,7 @@ class MlSaleImport(models.Model):
 
     # Processing
 
-    def _parse_rows(self, rows):
+    def _parse_mercado_livre_rows(self, rows):
         """Return the sales of the spreadsheet as dicts, plus cancelled keys.
 
         Mirrors the original script: cancelled sales, rows without SKU and
@@ -189,20 +219,7 @@ class MlSaleImport(models.Model):
         stock_lines = []
         stock_units = 0.0
         if listing:
-            product = listing.product_tmpl_id
-            quantity_factor = units * listing.units_per_sale
-            components = product.ml_component_ids if product.ml_is_kit else False
-            consumption = (
-                [
-                    (
-                        component.component_product_tmpl_id,
-                        quantity_factor * component.quantity,
-                    )
-                    for component in components
-                ]
-                if components
-                else [(product, quantity_factor)]
-            )
+            consumption = listing._stock_consumption(units)
             stock_lines = [fields.Command.clear()] + [
                 fields.Command.create(
                     {"product_tmpl_id": product.id, "quantity": quantity}
@@ -235,13 +252,25 @@ class MlSaleImport(models.Model):
 
     def _process_rows(self, rows):
         self.ensure_one()
-        sales, cancelled = self._parse_rows(rows)
+        if self.marketplace_id != self.import_marketplace_id:
+            raise UserError(_("This marketplace does not support spreadsheet imports."))
+        sales, cancelled = self._parse_mercado_livre_rows(rows)
         if not sales:
             raise UserError(_("No valid sale was found in the spreadsheet."))
+        dates = [sale["sale_date"] for sale in sales]
+        if not all(dates):
+            raise UserError(_("Every sale must have a valid sale date."))
+        if len({(date.year, date.month) for date in dates}) != 1:
+            raise UserError(
+                _("The spreadsheet must contain sales from a single month.")
+            )
         listings = {
             (listing.default_code, listing.listing_type): listing
             for listing in self.env["ml.listing"].search(
-                [("company_id", "=", self.company_id.id)]
+                [
+                    ("company_id", "=", self.company_id.id),
+                    ("marketplace_id", "=", self.marketplace_id.id),
+                ]
             )
         }
         Line = self.env["ml.sale.line"]

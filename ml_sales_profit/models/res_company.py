@@ -6,8 +6,13 @@ from odoo import fields, models
 class ResCompany(models.Model):
     _inherit = "res.company"
 
+    ml_marketplace_ids = fields.Many2many(
+        "ml.marketplace",
+        string="Additional Marketplaces",
+    )
+
     ml_tax_rate = fields.Float(
-        string="Mercado Livre Tax Rate (%)",
+        string="Company Tax Rate (%)",
         default=6.0,
         help="Percentage of the listing sale price paid as tax.",
     )

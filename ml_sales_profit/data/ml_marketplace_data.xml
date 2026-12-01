@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Nathan Gobbi
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="marketplace_mercado_livre" model="ml.marketplace">
+        <field name="name">Mercado Livre</field>
+    </record>
+    <record id="marketplace_direct_sales" model="ml.marketplace">
+        <field name="name">Direct Sales</field>
+    </record>
+</odoo>

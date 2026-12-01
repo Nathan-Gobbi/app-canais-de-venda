@@ -1,6 +1,6 @@
-==========================
-Mercado Livre Sales Profit
-==========================
+==============
+Sales Channels
+==============
 
 .. 
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -16,9 +16,9 @@ Mercado Livre Sales Profit
 .. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
-.. |badge3| image:: https://img.shields.io/badge/github-Nathan--Gobbi%2Fapp--mercado--livre-lightgray.png?logo=github
-    :target: https://github.com/Nathan-Gobbi/app-mercado-livre/tree/18.0/ml_sales_profit
-    :alt: Nathan-Gobbi/app-mercado-livre
+.. |badge3| image:: https://img.shields.io/badge/github-Nathan--Gobbi%2Fapp--canais--de--venda-lightgray.png?logo=github
+    :target: https://github.com/Nathan-Gobbi/app-canais-de-venda/tree/18.0/ml_sales_profit
+    :alt: Nathan-Gobbi/app-canais-de-venda
 
 |badge1| |badge2| |badge3|
 
@@ -55,9 +55,9 @@ you earned with each product.
 Configuration
 =============
 
-1. Give the users the *ML Sales Profit / Administrator* group. The admin
+1. Give the users the *Sales Channels / Administrator* group. The admin
    user gets it on installation.
-2. Go to *ML Sales Profit > Configuration > Settings* and set the tax
+2. Go to *Sales Channels > Configuration > Settings* and set the tax
    rate applied over the sale price (6% by default).
 3. Check the transaction types ignored by the statement import in *ML
    Sales Profit > Configuration > Ignored Transaction Types*.
@@ -68,7 +68,7 @@ Usage
 
 **Load your products**
 
-1. Go to *ML Sales Profit > Records > Import Stock Spreadsheet* and
+1. Go to *Sales Channels > Records > Import Stock Spreadsheet* and
    upload the stock spreadsheet. The sheet ``Estoque`` is read: the
    first row of each product holds its data and the Premium listing, and
    the next row with the same SKU holds the Classic listing. A listing
@@ -78,16 +78,15 @@ Usage
 2. Review the products in *Records > Products* and the listings in
    *Records > Listings*. Both can also be edited directly in Odoo.
 
-For a kit made from different products, open the kit product, enable
-**Is a Kit** below NCM, and select the physical products in **Kit
-Products**. Each tag contributes one unit to the kit. Registering or
-editing this composition does not change stock. New kit sales deduct the
-selected products and keep the kit's own stock unchanged.
+For a kit made from different products, enable **Is a Kit** below NCM and
+select the physical products in **Kit Products**. Each new product contributes
+one unit. Existing component quantities are preserved. Sales deduct the
+components from stock.
 
 **Analyze your sales**
 
 1. In Mercado Livre, export the sales report of the period.
-2. Go to *ML Sales Profit > Imports > Sales*, create a record, upload
+2. Go to *Sales Channels > Sales > Sales by Import*, create a record, upload
    the file and click *Process*.
 3. Check the summary, the sales without a registered listing
    (highlighted in yellow) and click *Download Excel Report* to get the
@@ -107,7 +106,7 @@ do not change stock.
 **Close the statement**
 
 1. In Mercado Pago, export the account statement.
-2. Go to *ML Sales Profit > Imports > Statements*, upload it and click
+2. Go to *Sales Channels > Imports > Statements*, upload it and click
    *Process*.
 3. Write a note for each outflow and download the Excel report.
 
@@ -130,10 +129,10 @@ Known issues / Roadmap
 Bug Tracker
 ===========
 
-Bugs are tracked on `GitHub Issues <https://github.com/Nathan-Gobbi/app-mercado-livre/issues>`_.
+Bugs are tracked on `GitHub Issues <https://github.com/Nathan-Gobbi/app-canais-de-venda/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/Nathan-Gobbi/app-mercado-livre/issues/new?body=module:%20ml_sales_profit%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/Nathan-Gobbi/app-canais-de-venda/issues/new?body=module:%20ml_sales_profit%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -161,6 +160,6 @@ Current maintainer:
 
 |maintainer-Nathan-Gobbi| 
 
-This module is part of the `Nathan-Gobbi/app-mercado-livre <https://github.com/Nathan-Gobbi/app-mercado-livre/tree/18.0/ml_sales_profit>`_ project on GitHub.
+This module is part of the `Nathan-Gobbi/app-canais-de-venda <https://github.com/Nathan-Gobbi/app-canais-de-venda/tree/18.0/ml_sales_profit>`_ project on GitHub.
 
 You are welcome to contribute.

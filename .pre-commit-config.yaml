@@ -53,13 +53,13 @@ repos:
       # update the NOT INSTALLABLE ADDONS section above
       - id: oca-update-pre-commit-excluded-addons
       - id: oca-fix-manifest-website
-        args: ["https://github.com/Nathan-Gobbi/app-mercado-livre"]
+        args: ["https://github.com/Nathan-Gobbi/app-canais-de-venda"]
       - id: oca-gen-addon-readme
         args:
           - --addons-dir=.
           - --branch=18.0
           - --org-name=Nathan-Gobbi
-          - --repo-name=app-mercado-livre
+          - --repo-name=app-canais-de-venda
           - --if-source-changed
           - --keep-source-digest
           - --convert-fragments-to-markdown

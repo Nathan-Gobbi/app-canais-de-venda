@@ -9,11 +9,25 @@
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
                 <app
-                    data-string="ML Sales Profit"
-                    string="ML Sales Profit"
+                    data-string="Sales Channels"
+                    string="Sales Channels"
                     name="ml_sales_profit"
                     groups="ml_sales_profit.group_ml_manager"
                 >
+                    <block title="Marketplaces" name="ml_sales_profit_marketplaces">
+                        <field name="ml_mercado_livre_id" invisible="True" />
+                        <setting
+                            string="Additional Marketplaces"
+                            help="Enable additional sales channels for this company. Mercado Livre is always available."
+                        >
+                            <field
+                                name="ml_marketplace_ids"
+                                widget="many2many_tags"
+                                domain="[('id', '!=', ml_mercado_livre_id)]"
+                                options="{'no_create': True}"
+                            />
+                        </setting>
+                    </block>
                     <block title="Profit" name="ml_sales_profit_profit">
                         <setting
                             string="Tax Rate (%)"

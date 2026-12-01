@@ -6,7 +6,7 @@ from odoo.exceptions import ValidationError
 
 class MlProductComponent(models.Model):
     _name = "ml.product.component"
-    _description = "Mercado Livre Product Kit Component"
+    _description = "Product Kit Component"
     _order = "sequence, id"
 
     sequence = fields.Integer(default=10)
@@ -37,8 +37,6 @@ class MlProductComponent(models.Model):
     @api.constrains("product_tmpl_id", "component_product_tmpl_id", "quantity")
     def _check_component(self):
         for line in self:
-            if not line.product_tmpl_id.ml_is_kit:
-                raise ValidationError(_("Enable 'Is a Kit' before adding products."))
             if line.quantity <= 0:
                 raise ValidationError(
                     _("Component quantity must be greater than zero.")

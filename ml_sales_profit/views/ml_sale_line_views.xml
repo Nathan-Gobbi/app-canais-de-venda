@@ -14,6 +14,7 @@
             >
                 <field name="currency_id" column_invisible="True" />
                 <field name="sale_date" />
+                <field name="reporting_month" />
                 <field name="sale_number" optional="hide" />
                 <field name="sku" />
                 <field name="title" />
@@ -58,6 +59,7 @@
                     <group>
                         <group name="sale" string="Sale">
                             <field name="sale_date" />
+                            <field name="reporting_month" />
                             <field name="ml_status" />
                             <field name="sku" />
                             <field name="title" />

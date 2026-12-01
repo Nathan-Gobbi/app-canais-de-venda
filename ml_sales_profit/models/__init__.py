@@ -5,6 +5,7 @@ from . import product_template
 from . import ml_product_component
 from . import purchase_requirement_order
 from . import ml_product_image
+from . import ml_marketplace
 from . import ml_listing
 from . import ml_import_mixin
 from . import ml_sale_import
@@ -12,3 +13,4 @@ from . import ml_sale_line
 from . import ml_statement_excluded_type
 from . import ml_statement_import
 from . import ml_statement_line
+from . import direct_sale

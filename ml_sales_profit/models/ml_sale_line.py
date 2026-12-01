@@ -37,6 +37,15 @@ class MlSaleLine(models.Model):
     currency_id = fields.Many2one(related="company_id.currency_id")
     sale_number = fields.Char(readonly=True, index=True)
     sale_date = fields.Date(readonly=True, index=True)
+    reporting_month = fields.Char(compute="_compute_reporting_month", store=True)
+
+    @api.depends("sale_date")
+    def _compute_reporting_month(self):
+        for line in self:
+            line.reporting_month = (
+                line.sale_date.strftime("%m/%Y") if line.sale_date else False
+            )
+
     ml_status = fields.Char(string="Mercado Livre Status", readonly=True)
     sku = fields.Char(string="SKU", readonly=True, index=True)
     title = fields.Char(string="Listing Title", readonly=True)
@@ -134,9 +143,7 @@ class MlSaleLine(models.Model):
             elif line.product_tmpl_id and line.stock_units:
                 # Compatibility fallback for sales created before snapshots.
                 quantities[line.product_tmpl_id.id] += line.stock_units
-        for product_id, quantity in quantities.items():
-            product = self.env["product.template"].browse(product_id)
-            product.ml_stock_qty += multiplier * quantity
+        self.env["product.template"]._adjust_sales_stock(quantities, multiplier)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -180,7 +187,7 @@ class MlSaleLine(models.Model):
 
 class MlSaleStockLine(models.Model):
     _name = "ml.sale.stock.line"
-    _description = "Mercado Livre Sale Stock Consumption"
+    _description = "Sale Stock Consumption"
     _order = "sale_line_id, id"
 
     sale_line_id = fields.Many2one(
