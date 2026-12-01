@@ -740,11 +740,6 @@ msgstr ""
 msgid "Listings"
 msgstr ""
 
-#. module: ml_sales_profit
-#: model:ir.ui.menu,name:ml_sales_profit.menu_root
-#: model_terms:ir.ui.view,arch_db:ml_sales_profit.res_config_settings_view_form
-msgid "ML Sales Profit"
-msgstr ""
 
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_listing__manufacturer_code
@@ -783,19 +778,15 @@ msgstr ""
 msgid "Mercado Livre Sales Import"
 msgstr ""
 
-#. module: ml_sales_profit
-#: model:ir.module.category,name:ml_sales_profit.module_category_ml_sales_profit
-msgid "Mercado Livre Sales Profit"
-msgstr ""
 
 #. module: ml_sales_profit
 #: model:ir.model,name:ml_sales_profit.model_ml_import_mixin
-msgid "Mercado Livre Spreadsheet Import"
+msgid "Channel Spreadsheet Import"
 msgstr ""
 
 #. module: ml_sales_profit
 #: model:ir.model,name:ml_sales_profit.model_ml_import_line_mixin
-msgid "Mercado Livre Spreadsheet Import Line"
+msgid "Channel Spreadsheet Import Line"
 msgstr ""
 
 #. module: ml_sales_profit
@@ -816,7 +807,7 @@ msgstr ""
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_res_company__ml_tax_rate
 #: model:ir.model.fields,field_description:ml_sales_profit.field_res_config_settings__ml_tax_rate
-msgid "Mercado Livre Tax Rate (%)"
+msgid "Company Tax Rate (%)"
 msgstr ""
 
 #. module: ml_sales_profit
@@ -1419,7 +1410,6 @@ msgstr ""
 #: code:addons/ml_sales_profit/models/ml_sale_import.py:0
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_sale_import__line_ids
 #: model:ir.ui.menu,name:ml_sales_profit.menu_sale_analysis
-#: model:ir.ui.menu,name:ml_sales_profit.menu_sale_imports
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_import_view_form
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_line_view_list
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_line_view_search
@@ -1439,7 +1429,6 @@ msgid "Sales Import"
 msgstr ""
 
 #. module: ml_sales_profit
-#: model:ir.actions.act_window,name:ml_sales_profit.ml_sale_import_action
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_import_view_list
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_import_view_search
 msgid "Sales Imports"
@@ -1987,9 +1976,10 @@ msgid "Sales of this kit deduct the quantities above from the component stocks. 
 msgstr ""
 
 #. module: ml_sales_profit
-#: model:ir.model.fields,field_description:ml_sales_profit.field_product_product__ml_is_kit
-#: model:ir.model.fields,field_description:ml_sales_profit.field_product_template__ml_is_kit
-msgid "Is a Kit"
+#: model:ir.ui.menu,name:ml_sales_profit.menu_root
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.res_config_settings_view_form
+#: model:ir.module.category,name:ml_sales_profit.module_category_ml_sales_profit
+msgid "Sales Channels"
 msgstr ""
 
 #. module: ml_sales_profit
@@ -2002,28 +1992,4 @@ msgstr ""
 #: model:ir.model.fields,help:ml_sales_profit.field_product_product__ml_kit_component_product_ids
 #: model:ir.model.fields,help:ml_sales_profit.field_product_template__ml_kit_component_product_ids
 msgid "Each selected product contributes one unit to the kit."
-msgstr ""
-
-#. module: ml_sales_profit
-#: model:ir.model.fields,help:ml_sales_profit.field_product_product__ml_is_kit
-#: model:ir.model.fields,help:ml_sales_profit.field_product_template__ml_is_kit
-msgid "Kit sales consume the selected component products instead of the kit's own stock."
-msgstr ""
-
-#. module: ml_sales_profit
-#. odoo-python
-#: code:addons/ml_sales_profit/models/ml_product_component.py:0
-msgid "Enable 'Is a Kit' before adding products."
-msgstr ""
-
-#. module: ml_sales_profit
-#. odoo-python
-#: code:addons/ml_sales_profit/models/product_template.py:0
-msgid "Remove the kit products before disabling 'Is a Kit'."
-msgstr ""
-
-#. module: ml_sales_profit
-#. odoo-python
-#: code:addons/ml_sales_profit/models/product_template.py:0
-msgid "A product used in a kit cannot become a kit."
 msgstr ""

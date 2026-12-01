@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from psycopg2 import IntegrityError
 
-from odoo import fields
+from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tools import mute_logger
 
@@ -35,6 +35,33 @@ class TestListing(MlSalesProfitCase):
             self.env["ml.listing"].create(
                 {"product_tmpl_id": self.product.id, "listing_type": "premium"}
             )
+
+    def test_manual_listings_share_sku_across_enabled_marketplaces(self):
+        direct_sales = self.env.ref("ml_sales_profit.marketplace_direct_sales")
+        other_marketplace = (
+            self.env["ml.marketplace"].sudo().create({"name": "Other shop"})
+        )
+        listing_model = self.env["ml.listing"]
+        values = {
+            "product_tmpl_id": self.product.id,
+            "marketplace_id": direct_sales.id,
+        }
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            listing_model.create(values)
+
+        self.company.ml_marketplace_ids = [
+            Command.link(direct_sales.id),
+            Command.link(other_marketplace.id),
+        ]
+        direct, other = listing_model.create(
+            [values, dict(values, marketplace_id=other_marketplace.id)]
+        )
+        self.assertEqual(direct.default_code, self.premium.default_code)
+        self.assertEqual(other.default_code, direct.default_code)
+        self.assertEqual(direct.listing_type, "manual")
+        self.assertEqual(other.listing_type, "manual")
+        self.assertIn(direct, self.product.ml_listing_ids)
+        self.assertIn(other, self.product.ml_listing_ids)
 
     def test_same_product_can_have_unit_and_pair_listings(self):
         pair = self.env["ml.listing"].create(
@@ -75,7 +102,6 @@ class TestListing(MlSalesProfitCase):
                 "default_code": "KIT-AB",
                 "standard_price": 999,
                 "ml_stock_qty": -3,
-                "ml_is_kit": True,
             }
         )
         listing = self.env["ml.listing"].create(
@@ -86,19 +112,29 @@ class TestListing(MlSalesProfitCase):
                 "net_amount": 100,
             }
         )
-        kit.ml_kit_component_product_ids = [
-            fields.Command.set([component_a.id, component_b.id])
-        ]
-        self.assertEqual(kit.ml_kit_component_product_ids, component_a | component_b)
+        self.env["ml.product.component"].create(
+            [
+                {
+                    "product_tmpl_id": kit.id,
+                    "component_product_tmpl_id": component_a.id,
+                    "quantity": 1,
+                },
+                {
+                    "product_tmpl_id": kit.id,
+                    "component_product_tmpl_id": component_b.id,
+                    "quantity": 2,
+                },
+            ]
+        )
+        self.assertTrue(kit.ml_is_kit)
         self.assertEqual(kit.ml_stock_qty, -3)
-        self.assertEqual(listing.listing_cost, 50)
-        self.assertAlmostEqual(listing.net_profit, 42.2)
+        self.assertEqual(listing.listing_cost, 70)
+        self.assertAlmostEqual(listing.net_profit, 22.2)
 
     def test_kit_component_rules(self):
         component = self.env["product.template"].create(
-            {"name": "Component", "default_code": "COMP-RULE", "ml_is_kit": True}
+            {"name": "Component", "default_code": "COMP-RULE"}
         )
-        self.product.ml_is_kit = True
         with self.assertRaises(ValidationError):
             self.env["ml.product.component"].create(
                 {
@@ -143,3 +179,36 @@ class TestListing(MlSalesProfitCase):
 
         self.product.unlink()
         self.assertFalse(image.exists())
+
+    def test_kit_flag_can_be_enabled_before_configuring_components(self):
+        product = self.env["product.template"].create(
+            {"name": "New kit", "ml_is_kit": True, "ml_min_stock_qty": 10}
+        )
+        self.assertTrue(product.ml_is_kit)
+        self.assertEqual(product.purchase_requirement_qty, 0)
+        product.ml_is_kit = False
+        self.assertFalse(product.ml_is_kit)
+        self.assertEqual(product.purchase_requirement_qty, 10)
+
+    def test_kit_product_tags_keep_existing_quantities(self):
+        product_model = self.env["product.template"]
+        kit, original, added = product_model.create(
+            [{"name": name} for name in ("Kit", "Original", "Added")]
+        )
+        component = self.env["ml.product.component"].create(
+            {
+                "product_tmpl_id": kit.id,
+                "component_product_tmpl_id": original.id,
+                "quantity": 3,
+            }
+        )
+        kit.ml_kit_component_product_ids = [Command.set([original.id, added.id])]
+        self.assertEqual(component.quantity, 3)
+        self.assertEqual(
+            kit.ml_component_ids.filtered(
+                lambda line: line.component_product_tmpl_id == added
+            ).quantity,
+            1,
+        )
+        self.assertNotIn(kit, product_model.search([("ml_is_kit", "=", False)]))
+        self.assertIn(added, product_model.search([("ml_is_kit", "=", False)]))

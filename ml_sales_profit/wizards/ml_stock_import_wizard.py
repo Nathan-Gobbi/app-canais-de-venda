@@ -146,6 +146,7 @@ class MlStockImportWizard(models.TransientModel):
         }
         Product = self.env["product.template"].with_context(active_test=False)
         Listing = self.env["ml.listing"].with_context(active_test=False)
+        mercado_livre = self.env.ref("ml_sales_profit.marketplace_mercado_livre")
         company = self.env.company
         products, listings = Product, Listing
         warnings = []
@@ -207,6 +208,7 @@ class MlStockImportWizard(models.TransientModel):
                 [
                     ("default_code", "=", listing_sku),
                     ("listing_type", "=", listing_type),
+                    ("marketplace_id", "=", mercado_livre.id),
                     ("company_id", "=", company.id),
                 ],
                 limit=1,
@@ -218,6 +220,7 @@ class MlStockImportWizard(models.TransientModel):
                     dict(
                         listing_values,
                         listing_type=listing_type,
+                        marketplace_id=mercado_livre.id,
                         company_id=company.id,
                     )
                 )

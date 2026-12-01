@@ -9,6 +9,8 @@
             <list string="Sales Imports">
                 <field name="currency_id" column_invisible="True" />
                 <field name="name" />
+                <field name="marketplace_id" />
+                <field name="reporting_month" />
                 <field name="date_from" optional="hide" />
                 <field name="date_to" optional="hide" />
                 <field name="total_units" sum="Total" />
@@ -91,6 +93,17 @@
                     </div>
                     <group>
                         <group name="file" string="File">
+                            <field name="import_marketplace_id" invisible="True" />
+                            <field
+                                name="marketplace_id"
+                                domain="[('id', '=', import_marketplace_id)]"
+                                options="{'no_create': True, 'no_open': True}"
+                                readonly="state != 'draft'"
+                            />
+                            <field
+                                name="reporting_month"
+                                invisible="state == 'draft'"
+                            />
                             <field
                                 name="file"
                                 filename="file_name"
@@ -158,6 +171,7 @@
         <field name="arch" type="xml">
             <search string="Sales Imports">
                 <field name="name" />
+                <field name="reporting_month" />
                 <filter
                     name="draft"
                     string="Draft"
@@ -179,7 +193,7 @@
     </record>
 
     <record id="ml_sale_import_action" model="ir.actions.act_window">
-        <field name="name">Sales Imports</field>
+        <field name="name">Sales by Import</field>
         <field name="res_model">ml.sale.import</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html">

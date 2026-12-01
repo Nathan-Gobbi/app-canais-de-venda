@@ -27,7 +27,7 @@ class MlImportMixin(models.AbstractModel):
 
     _name = "ml.import.mixin"
     _inherit = ["mail.thread"]
-    _description = "Mercado Livre Spreadsheet Import"
+    _description = "Channel Spreadsheet Import"
     _order = "date_from desc, id desc"
 
     name = fields.Char(compute="_compute_name", store=True)
@@ -187,7 +187,7 @@ class MlImportMixin(models.AbstractModel):
 
 class MlImportLineMixin(models.AbstractModel):
     _name = "ml.import.line.mixin"
-    _description = "Mercado Livre Spreadsheet Import Line"
+    _description = "Channel Spreadsheet Import Line"
 
     def _unlink_orphans(self):
         """Delete the lines that no longer belong to any import."""

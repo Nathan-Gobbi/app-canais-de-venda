@@ -4,7 +4,7 @@
 <odoo>
     <menuitem
         id="menu_root"
-        name="ML Sales Profit"
+        name="Sales Channels"
         web_icon="ml_sales_profit,static/description/icon.png"
         groups="group_ml_manager"
         sequence="30"
@@ -40,11 +40,26 @@
         sequence="30"
     />
 
+    <menuitem id="menu_sales" name="Sales" parent="menu_root" sequence="15" />
+    <menuitem
+        id="menu_direct_sale_create"
+        name="Create Sale"
+        parent="menu_sales"
+        action="direct_sale_create_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_direct_sales"
+        name="Direct Sales"
+        parent="menu_sales"
+        action="direct_sale_action"
+        sequence="20"
+    />
     <menuitem id="menu_imports" name="Imports" parent="menu_root" sequence="20" />
     <menuitem
         id="menu_sale_imports"
-        name="Sales"
-        parent="menu_imports"
+        name="Sales by Import"
+        parent="menu_sales"
         action="ml_sale_import_action"
         sequence="10"
     />

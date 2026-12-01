@@ -1,4 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ml_marketplace_manager,ml.marketplace manager,model_ml_marketplace,group_ml_manager,1,0,0,0
 access_ml_listing_manager,ml.listing manager,model_ml_listing,group_ml_manager,1,1,1,1
 access_ml_product_component_manager,ml.product.component manager,model_ml_product_component,group_ml_manager,1,1,1,1
 access_ml_product_image_manager,ml.product.image manager,model_ml_product_image,group_ml_manager,1,1,1,1
@@ -14,3 +15,5 @@ access_product_product_ml_manager,product.product ml manager,product.model_produ
 access_purchase_requirement_order_manager,purchase requirement order manager,model_purchase_requirement_order,group_ml_manager,1,1,1,1
 access_purchase_requirement_order_line_manager,purchase requirement order line manager,model_purchase_requirement_order_line,group_ml_manager,1,1,1,1
 access_purchase_requirement_order_create_wizard_manager,purchase requirement order create wizard manager,model_purchase_requirement_order_create_wizard,group_ml_manager,1,1,1,1
+access_direct_sale_manager,direct sale manager,model_sales_channel_direct_sale,group_ml_manager,1,1,1,1
+access_direct_sale_line_manager,direct sale line manager,model_sales_channel_direct_sale_line,group_ml_manager,1,1,1,1

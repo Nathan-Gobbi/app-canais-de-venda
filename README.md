@@ -1,15 +1,15 @@
 
-# App Mercado Livre
+# Canais de Venda
 
-[![Pre-commit Status](https://github.com/Nathan-Gobbi/app-mercado-livre/actions/workflows/pre-commit.yml/badge.svg?branch=18.0)](https://github.com/Nathan-Gobbi/app-mercado-livre/actions/workflows/pre-commit.yml?query=branch%3A18.0)
-[![Build Status](https://github.com/Nathan-Gobbi/app-mercado-livre/actions/workflows/test.yml/badge.svg?branch=18.0)](https://github.com/Nathan-Gobbi/app-mercado-livre/actions/workflows/test.yml?query=branch%3A18.0)
+[![Pre-commit Status](https://github.com/Nathan-Gobbi/app-canais-de-venda/actions/workflows/pre-commit.yml/badge.svg?branch=18.0)](https://github.com/Nathan-Gobbi/app-canais-de-venda/actions/workflows/pre-commit.yml?query=branch%3A18.0)
+[![Build Status](https://github.com/Nathan-Gobbi/app-canais-de-venda/actions/workflows/test.yml/badge.svg?branch=18.0)](https://github.com/Nathan-Gobbi/app-canais-de-venda/actions/workflows/test.yml?query=branch%3A18.0)
 [![Odoo](https://img.shields.io/badge/odoo-18.0-a3478a)](https://github.com/odoo/odoo/tree/18.0)
 [![License: AGPL-3](https://img.shields.io/badge/license-AGPL--3-blue.png)](LICENSE)
 
 <!-- /!\ do not modify above this line -->
 
-Módulos Odoo para quem vende no **Mercado Livre** saber quanto vendeu e quanto lucrou
-com cada produto, sem planilhas manuais.
+Aplicativo Odoo para gerenciar produtos, anúncios e vendas por canal, com estoque
+compartilhado, histórico e análise de lucro.
 
 O módulo nasceu de dois scripts em Python + pandas que eu usava toda semana no meu
 e-commerce: um cruzava o relatório de vendas do Mercado Livre com a minha planilha de
@@ -20,6 +20,13 @@ geravam.
 ![Importação de vendas](docs/img/importacao_vendas.png)
 
 ## O que o módulo faz
+
+- **Canais por empresa** — habilite Venda Direta em Configuração → Configurações.
+  O Mercado Livre está disponível por padrão.
+- **Venda direta** — crie uma venda pendente com cliente opcional, anúncios de
+  Venda Direta e valor final. A conclusão baixa o estoque e preserva o histórico.
+- **Competência das vendas** — a venda direta e a importação exibem mês e ano
+  derivados da data. Cada planilha de vendas deve conter um único mês.
 
 - **Cadastros com os campos da planilha**: produtos (SKU, Código, EAN, NCM, Custo,
   Estoque, Diferença Estoque, Valor) e anúncios Premium/Clássico (Venda, V. Líquido,
@@ -75,11 +82,11 @@ Actions.
 ## Como rodar localmente
 
 O jeito mais simples é usar um projeto [Doodba](https://github.com/Tecnativa/doodba)
-com Odoo 18. Clone este repositório em `odoo/custom/src/app-mercado-livre` e adicione
+com Odoo 18. Clone este repositório em `odoo/custom/src/app-canais-de-venda` e adicione
 ao `odoo/custom/src/addons.yaml`:
 
 ```yaml
-app-mercado-livre:
+app-canais-de-venda:
   - "*"
 ```
 
@@ -93,7 +100,7 @@ invoke test --modules=ml_sales_profit   # roda os testes
 
 Acesse http://localhost:18069 (usuário `admin`, senha `admin`). Em qualquer outra
 instalação do Odoo 18, basta colocar a pasta `ml_sales_profit` no `addons_path` e
-instalar o app **Lucro de Vendas ML**. A única dependência Python é o `openpyxl`, que já
+instalar o app **Canais de Venda**. A única dependência Python é o `openpyxl`, que já
 vem com o Odoo.
 
 ## Testando com as planilhas de exemplo

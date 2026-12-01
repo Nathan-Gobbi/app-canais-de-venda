@@ -1,11 +1,11 @@
 # Copyright 2026 Nathan Gobbi
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
-    "name": "Mercado Livre Sales Profit",
-    "summary": "Import Mercado Livre sales and statements to analyze profit",
-    "version": "18.0.6.0.0",
+    "name": "Sales Channels",
+    "summary": "Manage products, listings, sales and stock across sales channels",
+    "version": "18.0.7.3.0",
     "category": "Sales",
-    "website": "https://github.com/Nathan-Gobbi/app-mercado-livre",
+    "website": "https://github.com/Nathan-Gobbi/app-canais-de-venda",
     "author": "Nathan Gobbi",
     "maintainers": ["Nathan-Gobbi"],
     "license": "AGPL-3",
@@ -17,6 +17,7 @@
     "data": [
         "security/ml_sales_profit_security.xml",
         "security/ir.model.access.csv",
+        "data/ml_marketplace_data.xml",
         "data/ml_statement_excluded_type_data.xml",
         "data/purchase_requirement_order_sequence.xml",
         "report/purchase_requirement_report.xml",
@@ -25,6 +26,7 @@
         "views/ml_listing_views.xml",
         "views/ml_sale_line_views.xml",
         "views/ml_sale_import_views.xml",
+        "views/direct_sale_views.xml",
         "views/ml_statement_views.xml",
         "views/res_config_settings_views.xml",
         "views/purchase_requirement_order_views.xml",

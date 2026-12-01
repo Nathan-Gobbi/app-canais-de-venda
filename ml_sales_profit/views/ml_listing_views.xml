@@ -18,7 +18,19 @@
                 <field name="ncm" optional="hide" />
                 <field name="standard_price" widget="monetary" optional="hide" />
                 <field name="listing_cost" widget="monetary" />
-                <field name="listing_type" />
+                <field name="allowed_marketplace_ids" column_invisible="True" />
+                <field name="is_mercado_livre" column_invisible="True" />
+                <field
+                    name="marketplace_id"
+                    readonly="id"
+                    domain="[('id', 'in', allowed_marketplace_ids)]"
+                    options="{'no_create': True}"
+                />
+                <field
+                    name="listing_type"
+                    readonly="not is_mercado_livre"
+                    force_save="1"
+                />
                 <field name="price" />
                 <field name="net_amount" />
                 <field name="tax_amount" />
@@ -53,7 +65,19 @@
                             <field name="units_per_sale" />
                             <field name="standard_price" widget="monetary" />
                             <field name="listing_cost" widget="monetary" />
-                            <field name="listing_type" />
+                            <field name="allowed_marketplace_ids" invisible="True" />
+                            <field name="is_mercado_livre" invisible="True" />
+                            <field
+                                name="marketplace_id"
+                                readonly="id"
+                                domain="[('id', 'in', allowed_marketplace_ids)]"
+                                options="{'no_create': True}"
+                            />
+                            <field
+                                name="listing_type"
+                                readonly="not is_mercado_livre"
+                                force_save="1"
+                            />
                             <field
                                 name="company_id"
                                 groups="base.group_multi_company"
@@ -80,6 +104,7 @@
             <search string="Listings">
                 <field name="product_tmpl_id" />
                 <field name="default_code" />
+                <field name="marketplace_id" />
                 <filter
                     name="premium"
                     string="Premium"
@@ -104,6 +129,11 @@
                 />
                 <group>
                     <filter
+                        name="group_marketplace"
+                        string="Marketplace"
+                        context="{'group_by': 'marketplace_id'}"
+                    />
+                    <filter
                         name="group_type"
                         string="Type"
                         context="{'group_by': 'listing_type'}"
@@ -127,7 +157,7 @@
             <p class="o_view_nocontent_smiling_face">Register your first listing</p>
             <p>
                 A listing holds the sale price and the amount you receive for
-                each listing type (Premium or Classic) of a product.
+                a product sold through a marketplace.
             </p>
         </field>
     </record>

@@ -1,7 +1,9 @@
-This module brings the Mercado Livre sales and account statement
-spreadsheets into Odoo, so you can see how much you sold and how much you
-earned with each product.
+Manage products, listings, stock and sales across channels in Odoo.
 
+- **Direct sales**: create a pending sale, select Direct Sales listings, and
+  confirm it to deduct stock and preserve the sale history.
+- **Reporting month**: direct sales and spreadsheet imports derive the month
+  and year from the sale date. Each import covers one month.
 - **Records**: products with the same columns as a stock spreadsheet (SKU,
   manufacturer code, EAN, NCM, cost, stock, minimum stock, stock difference
   and stock value) and their Mercado Livre listings (Premium or Classic), with

@@ -17,10 +17,12 @@ class ProductTemplate(models.Model):
 
     ml_manufacturer_code = fields.Char(string="Manufacturer Code")
     ml_ncm = fields.Char(string="NCM", help="Mercosur Common Nomenclature code.")
+    ml_kit_enabled = fields.Boolean(copy=False)
     ml_is_kit = fields.Boolean(
         string="Is a Kit",
-        help="Kit sales consume the selected component products instead of "
-        "the kit's own stock.",
+        compute="_compute_ml_is_kit",
+        inverse="_inverse_ml_is_kit",
+        search="_search_ml_is_kit",
     )
     ml_tax_rate = fields.Float(
         string="Tax Rate (%)",
@@ -99,6 +101,31 @@ class ProductTemplate(models.Model):
         for product in self:
             product.env.company.ml_tax_rate = product.ml_tax_rate
 
+    @api.depends("ml_kit_enabled", "ml_component_ids")
+    def _compute_ml_is_kit(self):
+        for product in self:
+            product.ml_is_kit = product.ml_kit_enabled or bool(product.ml_component_ids)
+
+    def _inverse_ml_is_kit(self):
+        for product in self:
+            if not product.ml_is_kit and product.ml_component_ids:
+                raise ValidationError(
+                    _("Remove the components before disabling 'Is a Kit'.")
+                )
+            product.ml_kit_enabled = product.ml_is_kit
+
+    @api.model
+    def _search_ml_is_kit(self, operator, value):
+        if operator == "=" and value or operator == "!=" and not value:
+            return [
+                "|",
+                ("ml_kit_enabled", "=", True),
+                ("ml_component_ids", "!=", False),
+            ]
+        if operator in ("=", "!="):
+            return [("ml_kit_enabled", "=", False), ("ml_component_ids", "=", False)]
+        raise NotImplementedError(operator)
+
     @api.depends("ml_component_ids.component_product_tmpl_id")
     def _compute_ml_kit_component_product_ids(self):
         for product in self:
@@ -110,6 +137,8 @@ class ProductTemplate(models.Model):
         Component = self.env["ml.product.component"]
         for product in self:
             selected = product.ml_kit_component_product_ids
+            if product.ml_is_kit and not product.ml_kit_enabled:
+                product.ml_kit_enabled = True
             existing = product.ml_component_ids
             removed = existing.filtered(
                 lambda line, selected=selected: (
@@ -129,20 +158,13 @@ class ProductTemplate(models.Model):
             if values:
                 Component.create(values)
 
-    @api.onchange("ml_is_kit")
-    def _onchange_ml_is_kit(self):
-        for product in self.filtered(lambda record: not record.ml_is_kit):
-            product.ml_kit_component_product_ids = False
-
-    @api.constrains("ml_is_kit", "ml_component_ids")
-    def _check_ml_kit_configuration(self):
+    @api.constrains("ml_kit_enabled")
+    def _check_ml_kit_enabled(self):
         for product in self:
-            if not product.ml_is_kit and product.ml_component_ids:
+            if product.ml_kit_enabled and product.ml_parent_component_ids:
                 raise ValidationError(
-                    _("Remove the kit products before disabling 'Is a Kit'.")
+                    _("A product used as a component cannot become a kit.")
                 )
-            if product.ml_is_kit and product.ml_parent_component_ids:
-                raise ValidationError(_("A product used in a kit cannot become a kit."))
 
     @api.depends("ml_stock_qty", "ml_min_stock_qty")
     def _compute_ml_stock_difference(self):
@@ -164,3 +186,18 @@ class ProductTemplate(models.Model):
     def _compute_ml_stock_value(self):
         for product in self:
             product.ml_stock_value = product.ml_stock_qty * product.standard_price
+
+    @api.model
+    def _adjust_sales_stock(self, quantities, multiplier):
+        if not quantities:
+            return
+        products = self.browse(list(quantities))
+        products.check_access("write")
+        products.flush_recordset(["ml_stock_qty"])
+        self.env.cr.execute(
+            "SELECT id FROM product_template WHERE id IN %s ORDER BY id FOR UPDATE",
+            (tuple(products.ids),),
+        )
+        products.invalidate_recordset(["ml_stock_qty"])
+        for product in products:
+            product.ml_stock_qty += multiplier * quantities[product.id]

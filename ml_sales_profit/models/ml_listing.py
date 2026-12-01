@@ -24,7 +24,7 @@ def listing_type_from_text(text):
 
 class MlListing(models.Model):
     _name = "ml.listing"
-    _description = "Mercado Livre Listing"
+    _description = "Marketplace Listing"
     _order = "default_code, product_tmpl_id, listing_type desc"
     _rec_names_search = ["default_code", "product_tmpl_id"]
 
@@ -35,10 +35,24 @@ class MlListing(models.Model):
         ondelete="cascade",
         index=True,
     )
+    marketplace_id = fields.Many2one(
+        "ml.marketplace",
+        required=True,
+        default=lambda self: self.env.ref(
+            "ml_sales_profit.marketplace_mercado_livre", raise_if_not_found=False
+        ),
+        index=True,
+        ondelete="restrict",
+    )
+    allowed_marketplace_ids = fields.Many2many(
+        "ml.marketplace", compute="_compute_allowed_marketplace_ids"
+    )
+    is_mercado_livre = fields.Boolean(compute="_compute_is_mercado_livre")
+
     default_code = fields.Char(
         string="Listing SKU",
         index=True,
-        help="SKU sent by Mercado Livre for this listing.",
+        help="SKU used by this sales channel for the listing.",
     )
     units_per_sale = fields.Integer(
         string="Units per Sale",
@@ -61,7 +75,10 @@ class MlListing(models.Model):
         help="Unit cost multiplied by the physical units in the listing.",
     )
     listing_type = fields.Selection(
-        selection=LISTING_TYPES, string="Type", required=True, default="premium"
+        selection=LISTING_TYPES + [("manual", "Manual")],
+        string="Type",
+        required=True,
+        default="premium",
     )
     active = fields.Boolean(default=True)
     company_id = fields.Many2one(
@@ -72,7 +89,7 @@ class MlListing(models.Model):
     currency_id = fields.Many2one(related="company_id.currency_id")
     price = fields.Monetary(string="Sale Price")
     net_amount = fields.Monetary(
-        help="Amount you receive from Mercado Livre after fees and shipping.",
+        help="Amount you receive after fees and shipping.",
     )
     tax_amount = fields.Monetary(
         string="Tax",
@@ -98,14 +115,59 @@ class MlListing(models.Model):
     _sql_constraints = [
         (
             "product_type_uniq",
-            "unique(default_code, listing_type, company_id)",
-            "A listing SKU can only have one listing of each type.",
+            "unique(default_code, listing_type, company_id, marketplace_id)",
+            "A listing SKU can only have one listing of each type per marketplace.",
         )
     ]
 
+    @api.depends("company_id.ml_marketplace_ids")
+    @api.depends_context("company")
+    def _compute_allowed_marketplace_ids(self):
+        mercado_livre = self.env.ref("ml_sales_profit.marketplace_mercado_livre")
+        for listing in self:
+            company = listing.company_id or self.env.company
+            listing.allowed_marketplace_ids = mercado_livre | company.ml_marketplace_ids
+
+    @api.depends("marketplace_id")
+    def _compute_is_mercado_livre(self):
+        mercado_livre = self.env.ref("ml_sales_profit.marketplace_mercado_livre")
+        for listing in self:
+            listing.is_mercado_livre = listing.marketplace_id == mercado_livre
+
+    @api.onchange("marketplace_id")
+    def _onchange_marketplace_id(self):
+        if self.marketplace_id:
+            if self.marketplace_id != self.env.ref(
+                "ml_sales_profit.marketplace_mercado_livre"
+            ):
+                self.listing_type = "manual"
+            elif self.listing_type == "manual":
+                self.listing_type = "premium"
+
+    @api.constrains("marketplace_id", "company_id")
+    def _check_marketplace_enabled(self):
+        for listing in self:
+            if listing.marketplace_id not in listing.allowed_marketplace_ids:
+                raise ValidationError(
+                    _("Enable this marketplace for the listing company first.")
+                )
+
+    @api.constrains("marketplace_id", "listing_type")
+    def _check_marketplace_listing_type(self):
+        for listing in self:
+            if listing.is_mercado_livre == (listing.listing_type == "manual"):
+                raise ValidationError(_("The listing type must match its marketplace."))
+
     @api.model_create_multi
     def create(self, vals_list):
+        default_marketplace_id = self.default_get(["marketplace_id"]).get(
+            "marketplace_id"
+        )
+        mercado_livre_id = self.env.ref("ml_sales_profit.marketplace_mercado_livre").id
         for values in vals_list:
+            marketplace_id = values.get("marketplace_id", default_marketplace_id)
+            if marketplace_id and marketplace_id != mercado_livre_id:
+                values.setdefault("listing_type", "manual")
             if not values.get("default_code") and values.get("product_tmpl_id"):
                 product = self.env["product.template"].browse(values["product_tmpl_id"])
                 values["default_code"] = product.default_code
@@ -127,6 +189,24 @@ class MlListing(models.Model):
     def _check_default_code(self):
         if any(not listing.default_code for listing in self):
             raise ValidationError(_("The listing SKU is required."))
+
+    def _stock_consumption(self, units):
+        self.ensure_one()
+        product = self.product_tmpl_id
+        quantity = units * self.units_per_sale
+        if product.ml_is_kit:
+            if not product.ml_component_ids:
+                raise ValidationError(
+                    _(
+                        "Add components to the kit %s before selling it.",
+                        product.display_name,
+                    )
+                )
+            return [
+                (component.component_product_tmpl_id, component.quantity * quantity)
+                for component in product.ml_component_ids
+            ]
+        return [(product, quantity)]
 
     @api.depends(
         "company_id",
@@ -174,7 +254,9 @@ class MlListing(models.Model):
                 100 * listing.net_profit / listing.price if listing.price else 0.0
             )
 
-    @api.depends("default_code", "product_tmpl_id", "listing_type")
+    @api.depends(
+        "default_code", "product_tmpl_id", "listing_type", "marketplace_id.name"
+    )
     def _compute_display_name(self):
         type_names = dict(self._fields["listing_type"]._description_selection(self.env))
         for listing in self:
@@ -189,7 +271,9 @@ class MlListing(models.Model):
                     [
                         listing.product_tmpl_id.display_name,
                         listing_sku,
-                        type_names.get(listing.listing_type),
+                        type_names.get(listing.listing_type)
+                        if listing.is_mercado_livre
+                        else listing.marketplace_id.name,
                     ],
                 )
             )

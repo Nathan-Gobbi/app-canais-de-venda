@@ -758,14 +758,10 @@ msgstr "Tipo de anúncio"
 #: model:ir.ui.menu,name:ml_sales_profit.menu_listings
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_listing_view_list
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_listing_view_search
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.product_template_view_form
 msgid "Listings"
 msgstr "Anúncios"
 
-#. module: ml_sales_profit
-#: model:ir.ui.menu,name:ml_sales_profit.menu_root
-#: model_terms:ir.ui.view,arch_db:ml_sales_profit.res_config_settings_view_form
-msgid "ML Sales Profit"
-msgstr "Lucro de Vendas ML"
 
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_listing__manufacturer_code
@@ -804,19 +800,15 @@ msgstr "Venda do Mercado Livre"
 msgid "Mercado Livre Sales Import"
 msgstr "Importação de vendas do Mercado Livre"
 
-#. module: ml_sales_profit
-#: model:ir.module.category,name:ml_sales_profit.module_category_ml_sales_profit
-msgid "Mercado Livre Sales Profit"
-msgstr "Lucro de Vendas ML"
 
 #. module: ml_sales_profit
 #: model:ir.model,name:ml_sales_profit.model_ml_import_mixin
-msgid "Mercado Livre Spreadsheet Import"
+msgid "Channel Spreadsheet Import"
 msgstr "Importação de planilha do Mercado Livre"
 
 #. module: ml_sales_profit
 #: model:ir.model,name:ml_sales_profit.model_ml_import_line_mixin
-msgid "Mercado Livre Spreadsheet Import Line"
+msgid "Channel Spreadsheet Import Line"
 msgstr "Linha de importação de planilha do Mercado Livre"
 
 #. module: ml_sales_profit
@@ -837,8 +829,8 @@ msgstr "Estado no Mercado Livre"
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_res_company__ml_tax_rate
 #: model:ir.model.fields,field_description:ml_sales_profit.field_res_config_settings__ml_tax_rate
-msgid "Mercado Livre Tax Rate (%)"
-msgstr "Alíquota de imposto Mercado Livre (%)"
+msgid "Company Tax Rate (%)"
+msgstr "Alíquota de imposto da empresa (%)"
 
 #. module: ml_sales_profit
 #: model:ir.model.fields,help:ml_sales_profit.field_ml_listing__ncm
@@ -1458,7 +1450,6 @@ msgstr "Preço de venda multiplicado pela alíquota definida nas configurações
 #: code:addons/ml_sales_profit/models/ml_sale_import.py:0
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_sale_import__line_ids
 #: model:ir.ui.menu,name:ml_sales_profit.menu_sale_analysis
-#: model:ir.ui.menu,name:ml_sales_profit.menu_sale_imports
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_import_view_form
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_line_view_list
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_line_view_search
@@ -1478,7 +1469,6 @@ msgid "Sales Import"
 msgstr "Importação de vendas"
 
 #. module: ml_sales_profit
-#: model:ir.actions.act_window,name:ml_sales_profit.ml_sale_import_action
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_import_view_list
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_import_view_search
 msgid "Sales Imports"
@@ -2050,10 +2040,185 @@ msgid "Sales of this kit deduct the quantities above from the component stocks. 
 msgstr "As vendas deste kit deduzem as quantidades acima dos estoques dos componentes. O estoque próprio do kit não é alterado."
 
 #. module: ml_sales_profit
-#: model:ir.model.fields,field_description:ml_sales_profit.field_product_product__ml_is_kit
+#: model:ml.marketplace,name:ml_sales_profit.marketplace_direct_sales
+#: model:ir.actions.act_window,name:ml_sales_profit.direct_sale_action
+#: model:ir.ui.menu,name:ml_sales_profit.menu_direct_sales
+msgid "Direct Sales"
+msgstr "Venda Direta"
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.res_config_settings_view_form
+msgid "Marketplaces"
+msgstr "Marketplaces"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_ml_listing__marketplace_id
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_listing_view_search
+msgid "Marketplace"
+msgstr "Marketplace"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_res_company__ml_marketplace_ids
+#: model:ir.model.fields,field_description:ml_sales_profit.field_res_config_settings__ml_marketplace_ids
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.res_config_settings_view_form
+msgid "Additional Marketplaces"
+msgstr "Marketplaces adicionais"
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.res_config_settings_view_form
+msgid "Enable additional sales channels for this company. Mercado Livre is always available."
+msgstr "Habilite canais de venda adicionais para esta empresa. O Mercado Livre está sempre disponível."
+
+#. module: ml_sales_profit
+#: model:ir.model.fields.selection,name:ml_sales_profit.selection__ml_listing__listing_type__manual
+msgid "Manual"
+msgstr "Manual"
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/ml_listing.py:0
+msgid "Enable this marketplace for the listing company first."
+msgstr "Habilite este marketplace na empresa do anúncio primeiro."
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/ml_listing.py:0
+msgid "The listing type must match its marketplace."
+msgstr "O tipo de anúncio deve corresponder ao marketplace."
+
+#. module: ml_sales_profit
+#: model:ir.ui.menu,name:ml_sales_profit.menu_root
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.res_config_settings_view_form
+#: model:ir.module.category,name:ml_sales_profit.module_category_ml_sales_profit
+msgid "Sales Channels"
+msgstr "Canais de Venda"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_ml_sale_import__reporting_month
+#: model:ir.model.fields,field_description:ml_sales_profit.field_ml_sale_line__reporting_month
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__reporting_month
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_search
+msgid "Reporting Month"
+msgstr "Competência"
+
+#. module: ml_sales_profit
+#: model:ir.actions.act_window,name:ml_sales_profit.direct_sale_create_action
+#: model:ir.ui.menu,name:ml_sales_profit.menu_direct_sale_create
+msgid "Create Sale"
+msgstr "Criar venda"
+
+#. module: ml_sales_profit
+#: model:ir.ui.menu,name:ml_sales_profit.menu_sale_imports
+#: model:ir.actions.act_window,name:ml_sales_profit.ml_sale_import_action
+msgid "Sales by Import"
+msgstr "Vendas por importação"
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_form
+msgid "Complete Sale"
+msgstr "Concluir venda"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__final_amount
+msgid "Final Amount"
+msgstr "Valor final da venda"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__discount_amount
+msgid "Discount Amount"
+msgstr "Desconto"
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/ml_sale_import.py:0
+msgid "The spreadsheet must contain sales from a single month."
+msgstr "A planilha deve conter vendas de um único mês."
+
+#. module: ml_sales_profit
+#: model:ir.model.fields.selection,name:ml_sales_profit.selection__sales_channel_direct_sale__state__pending
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_search
+msgid "Pending"
+msgstr "Pendente"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields.selection,name:ml_sales_profit.selection__sales_channel_direct_sale__state__done
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_search
+msgid "Completed"
+msgstr "Concluída"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__partner_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__amount_total
+msgid "Amount Total"
+msgstr "Total dos itens"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__line_ids
+msgid "Items"
+msgstr "Itens"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale_line__unit_price
+msgid "Unit Price"
+msgstr "Preço unitário"
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/direct_sale.py:0
+msgid "Enable Direct Sales for this company first."
+msgstr "Habilite Venda Direta para esta empresa primeiro."
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/direct_sale.py:0
+msgid "Add at least one item before completing the sale."
+msgstr "Adicione pelo menos um item antes de concluir a venda."
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/direct_sale.py:0
+msgid "The final amount must be between zero and the item total."
+msgstr "O valor final deve estar entre zero e o total dos itens."
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/ml_sale_import.py:0
+msgid "Every sale must have a valid sale date."
+msgstr "Toda venda deve ter uma data válida."
+
+#. module: ml_sales_profit
+#: model:ir.model.fields.selection,name:ml_sales_profit.selection__sales_channel_direct_sale__state__cancelled
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_search
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_form
+msgid "Cancel Sale"
+msgstr "Cancelar venda"
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_form
+msgid "Cancel this sale? Stock deducted when it was completed will be restored."
+msgstr "Cancelar esta venda? O estoque baixado na conclusão será devolvido."
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/direct_sale.py:0
+msgid "This sale has no original stock consumption to restore."
+msgstr "Esta venda não tem um registro da baixa original para devolver ao estoque."
+
+#. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_product_template__ml_is_kit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_product_product__ml_is_kit
 msgid "Is a Kit"
 msgstr "É um kit"
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/product_template.py:0
+msgid "Remove the components before disabling 'Is a Kit'."
+msgstr "Remova os componentes antes de desmarcar a opção É um kit."
+
+#. module: ml_sales_profit
+#: code:addons/ml_sales_profit/models/ml_listing.py:0
+msgid "Add components to the kit %s before selling it."
+msgstr "Adicione componentes ao kit %s antes de vendê-lo."
 
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_product_product__ml_kit_component_product_ids
@@ -2066,27 +2231,3 @@ msgstr "Produtos do kit"
 #: model:ir.model.fields,help:ml_sales_profit.field_product_template__ml_kit_component_product_ids
 msgid "Each selected product contributes one unit to the kit."
 msgstr "Cada produto selecionado contribui com uma unidade para o kit."
-
-#. module: ml_sales_profit
-#: model:ir.model.fields,help:ml_sales_profit.field_product_product__ml_is_kit
-#: model:ir.model.fields,help:ml_sales_profit.field_product_template__ml_is_kit
-msgid "Kit sales consume the selected component products instead of the kit's own stock."
-msgstr "As vendas do kit consomem os produtos selecionados em vez do estoque próprio do kit."
-
-#. module: ml_sales_profit
-#. odoo-python
-#: code:addons/ml_sales_profit/models/ml_product_component.py:0
-msgid "Enable 'Is a Kit' before adding products."
-msgstr "Ative 'É um kit' antes de adicionar produtos."
-
-#. module: ml_sales_profit
-#. odoo-python
-#: code:addons/ml_sales_profit/models/product_template.py:0
-msgid "Remove the kit products before disabling 'Is a Kit'."
-msgstr "Remova os produtos do kit antes de desativar 'É um kit'."
-
-#. module: ml_sales_profit
-#. odoo-python
-#: code:addons/ml_sales_profit/models/product_template.py:0
-msgid "A product used in a kit cannot become a kit."
-msgstr "Um produto usado em um kit não pode se tornar um kit."

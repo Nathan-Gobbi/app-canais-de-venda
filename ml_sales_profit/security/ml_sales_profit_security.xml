@@ -3,7 +3,7 @@
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
     <record id="module_category_ml_sales_profit" model="ir.module.category">
-        <field name="name">Mercado Livre Sales Profit</field>
+        <field name="name">Sales Channels</field>
         <field name="sequence">50</field>
     </record>
 
@@ -60,5 +60,15 @@
         <field name="domain_force">
             [('order_id.company_id', 'in', company_ids)]
         </field>
+    </record>
+    <record id="direct_sale_company_rule" model="ir.rule">
+        <field name="name">Direct sale by company</field>
+        <field name="model_id" ref="model_sales_channel_direct_sale" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="direct_sale_line_company_rule" model="ir.rule">
+        <field name="name">Direct sale item by company</field>
+        <field name="model_id" ref="model_sales_channel_direct_sale_line" />
+        <field name="domain_force">[('sale_id.company_id', 'in', company_ids)]</field>
     </record>
 </odoo>

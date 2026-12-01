@@ -18,10 +18,9 @@ org_name: Nathan Gobbi
 org_slug: Nathan-Gobbi
 postgres_image: ''
 rebel_module_groups: []
-repo_description: Módulos Odoo para análise de vendas, lucro e extrato do Mercado
-    Livre
-repo_name: App Mercado Livre
-repo_slug: app-mercado-livre
-repo_website: https://github.com/Nathan-Gobbi/app-mercado-livre
+repo_description: Módulo Odoo para gerenciar produtos, anúncios, estoque e vendas por canal
+repo_name: Canais de Venda
+repo_slug: app-canais-de-venda
+repo_website: https://github.com/Nathan-Gobbi/app-canais-de-venda
 use_pyproject_toml: true
 use_ruff: true
