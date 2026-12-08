@@ -10,19 +10,80 @@
             <xpath expr="//field[@name='category_id']" position="after">
                 <field name="is_product_supplier" />
             </xpath>
+            <xpath expr="//h1[field[@id='individual']]" position="after">
+                <div class="o_row mb-2" groups="ml_sales_profit.group_ml_manager">
+                    <label for="ml_registration_type_id" />
+                    <field
+                        name="ml_registration_type_id"
+                        required="context.get('ml_require_registration_type')"
+                        domain="['|', ('ml_registration_code', '!=', False), ('ml_registration_kind', '!=', False)]"
+                        options="{'no_create': True}"
+                    />
+                </div>
+            </xpath>
         </field>
     </record>
 
-    <record id="res_partner_supplier_action" model="ir.actions.act_window">
-        <field name="name">Suppliers</field>
+    <record id="res_partner_contacts_view_list" model="ir.ui.view">
+        <field name="name">res.partner.contacts.registration.type.list</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree" />
+        <field name="mode">primary</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <field name="complete_name" position="after">
+                <field name="ml_registration_type_id" readonly="1" />
+            </field>
+        </field>
+    </record>
+
+    <record id="res_partner_contacts_view_search" model="ir.ui.view">
+        <field name="name">res.partner.contacts.registration.type.search</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter" />
+        <field name="mode">primary</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <group>
+                    <filter
+                        name="group_registration_type"
+                        string="Registration Type"
+                        context="{'group_by': 'ml_registration_type_id'}"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_partner_contacts_action" model="ir.actions.act_window">
+        <field name="name">Contacts</field>
         <field name="res_model">res.partner</field>
         <field name="view_mode">list,kanban,form</field>
-        <field name="domain">[('is_product_supplier', '=', True)]</field>
-        <field name="context">{'default_is_product_supplier': True}</field>
-        <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">Register your first supplier</p>
-            <p
-            >Suppliers can be assigned to products and grouped in purchase reports.</p>
+        <field name="view_id" ref="res_partner_contacts_view_list" />
+        <field name="search_view_id" ref="res_partner_contacts_view_search" />
+        <field name="context">{'ml_require_registration_type': True}</field>
+    </record>
+
+    <record id="registration_type_view_list" model="ir.ui.view">
+        <field name="name">res.partner.category.registration.type.list</field>
+        <field name="model">res.partner.category</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name" />
+                <field name="ml_registration_code" required="1" />
+            </list>
         </field>
+    </record>
+
+    <record id="registration_type_action" model="ir.actions.act_window">
+        <field name="name">Registration Types</field>
+        <field name="res_model">res.partner.category</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="registration_type_view_list" />
+        <field
+            name="domain"
+        >['|', ('ml_registration_code', '!=', False), ('ml_registration_kind', '!=', False)]</field>
     </record>
 </odoo>

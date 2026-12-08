@@ -7,20 +7,22 @@
         <field name="model">ml.stock.import.wizard</field>
         <field name="arch" type="xml">
             <form string="Import Stock Spreadsheet">
+                <p
+                >Download the template, fill in the Estoque sheet, and upload the .xlsx file. The Exemplo sheet shows how to fill it in.</p>
                 <p>
-                    Upload your stock spreadsheet (.xlsx). The sheet named
-                    <b>Estoque</b> is read with the columns SKU, Produto, Código,
-                    EAN, NCM, Custo, Tipo, Venda, V. Liquido, Embalagem, Estoque and
-                    Diferença Estoque. The optional Qtd. por Venda column defines how
-                    many physical units each listing unit consumes.
+                    <a
+                        href="/ml_sales_profit/static/src/xlsx/modelo_importacao_estoque.xlsx"
+                        download="modelo_importacao_estoque.xlsx"
+                        class="btn btn-secondary"
+                        role="button"
+                    >Download stock template</a>
                 </p>
-                <p class="text-muted">
-                    Products are matched by SKU and listings by SKU and type:
-                    existing records are updated and new ones are created. Tax and
-                    profit are computed by Odoo. A row without Produto is treated as
-                    another listing of the physical product above, even when its SKU
-                    is different.
-                </p>
+                <p
+                    class="text-muted mb-1"
+                >Odoo updates products by SKU and listings by SKU and type. Tax and profit are calculated automatically.</p>
+                <p
+                    class="text-muted"
+                >A row without Produto adds a listing to the product above. Use Qtd. por Venda to specify how many units the listing deducts from stock per sale.</p>
                 <group>
                     <field name="file" filename="file_name" />
                     <field name="file_name" invisible="True" />

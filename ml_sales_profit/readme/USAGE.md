@@ -1,14 +1,15 @@
 **Load your products**
 
-1. Go to *Sales Channels > Records > Import Stock Spreadsheet* and upload the
-   stock spreadsheet. The sheet `Estoque` is read: the first row of each
+1. Go to *Sales Channels > Imports > Import Stock Spreadsheet*. Download the
+   template, fill in the `Estoque` sheet using the `Exemplo` sheet as a guide,
+   and upload the stock spreadsheet. The first row of each
    product holds its data and the Premium listing, and the next row with the
    same SKU holds the Classic listing.
    A listing that sells multiple units stays below the physical product with
    an empty `Produto` cell, its own SKU (for example `NG0020_2`), and the
    optional `Qtd. por Venda` column set to `2`.
-2. Review the products in *Records > Products* and the listings in
-   *Records > Listings*. Both can also be edited directly in Odoo.
+2. Review the products in *Stock > Products* and the listings in
+   *Stock > Listings*. Open a product to edit it in its form.
 
 For a kit made from different products, enable **Is a Kit** below NCM and
 select the physical products in **Kit Products**. Each new product contributes
@@ -42,8 +43,11 @@ a registered listing do not change stock.
 
 **Prepare purchases**
 
-1. Register contacts in *Records > Suppliers*.
+1. Create a registration type in *Configuration > Registration Types*. In
+   *Records > Contacts*, assign the type and enable **Product Supplier**
+   for contacts you buy from.
 2. Select the preferred supplier and minimum stock on each product.
-3. Go to *Purchases > Purchase Requirement* to review products below minimum
-   stock. Products without a supplier are identified separately.
-4. Click *Generate PDF* to create one purchase section for each supplier.
+3. Go to *Purchases > Purchase Orders* and click *New Purchase Order*. Select
+   a supplier to load its products below minimum stock or leave it blank to
+   add products manually.
+4. Click *Generate PDF* on the draft to print the order.

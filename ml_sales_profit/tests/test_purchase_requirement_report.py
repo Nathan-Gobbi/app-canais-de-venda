@@ -1,7 +1,10 @@
 # Copyright 2026 Nathan Gobbi
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-from odoo.exceptions import UserError
+from lxml import html
 
+from odoo.exceptions import UserError, ValidationError
+
+from ..models.res_partner import PRODUCT_SUPPLIER_DOMAIN
 from .common import MlSalesProfitCase
 
 
@@ -32,6 +35,60 @@ class TestPurchaseRequirementOrder(MlSalesProfitCase):
         self.assertEqual(self.product.purchase_requirement_qty, 5)
         self.product.ml_stock_qty = 10
         self.assertEqual(self.product.purchase_requirement_qty, 0)
+
+    def test_registration_types_keep_legacy_suppliers_available(self):
+        registration_types = self.env["res.partner.category"]
+        supplier_type, customer_type, coded_supplier_type = registration_types.create(
+            [
+                {"name": "Parts supplier", "ml_registration_kind": "supplier"},
+                {"name": "Retail customer", "ml_registration_code": "RETAIL"},
+                {"name": "Parts supplier with code", "ml_registration_code": "PARTS"},
+            ]
+        )
+        partners = self.env["res.partner"]
+        contacts = partners.with_context(ml_require_registration_type=True)
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            contacts.create({"name": "Missing type"})
+        supplier = contacts.create(
+            {"name": "Classified supplier", "ml_registration_type_id": supplier_type.id}
+        )
+        coded_supplier = contacts.create(
+            {
+                "name": "New supplier",
+                "ml_registration_type_id": coded_supplier_type.id,
+                "is_product_supplier": True,
+            }
+        )
+        customer = contacts.create(
+            {"name": "New customer", "ml_registration_type_id": customer_type.id}
+        )
+        eligible = partners.search(PRODUCT_SUPPLIER_DOMAIN)
+        self.assertIn(self.supplier, eligible)
+        self.assertIn(supplier, eligible)
+        self.assertIn(coded_supplier, eligible)
+        self.assertNotIn(customer, eligible)
+
+    def test_draft_print_uses_fixed_four_column_report(self):
+        self.product.ml_manufacturer_code = "803-00-1"
+        order = self._create_order(self.supplier).with_context(lang="en_US")
+        report = self.env.ref(
+            "ml_sales_profit.action_purchase_requirement_draft_report"
+        ).with_context(lang="en_US")
+
+        action = order.action_print()
+        self.assertEqual(action["report_name"], report.report_name)
+        self.assertEqual(order.state, "draft")
+
+        rendered, _report_type = report._render_qweb_html(report.report_name, order.ids)
+        page = html.fromstring(rendered)
+        self.assertEqual(
+            page.xpath("//table/thead/tr/th/text()"),
+            ["SKU", "Product Name", "Code", "Order Quantity"],
+        )
+        self.assertEqual(
+            [cell.text_content().strip() for cell in page.xpath("//table/tbody/tr/td")],
+            [self.product.default_code, self.product.name, "803-00-1", "5"],
+        )
 
     def test_supplier_order_loads_only_required_products(self):
         ignored = self.env["product.template"].create(
@@ -104,8 +161,25 @@ class TestPurchaseRequirementOrder(MlSalesProfitCase):
             order.line_ids.quantity = 4
         with self.assertRaises(UserError):
             order.action_done()
+        with self.assertRaises(UserError):
+            order.unlink()
         self.assertEqual(self.product.ml_stock_qty, 6)
         self.assertEqual(self.product.standard_price, 10.5)
+
+    def test_draft_cost_and_progress_deletion_do_not_update_product(self):
+        order = self._create_order(self.supplier)
+        line = order.line_ids
+        line.unit_cost = 9
+        self.assertEqual(line.subtotal, 45)
+        self.assertEqual(order.amount_total, 45)
+
+        order.action_start()
+        order.unlink()
+
+        self.assertFalse(order.exists())
+        self.assertFalse(line.exists())
+        self.assertEqual(self.product.ml_stock_qty, 3)
+        self.assertEqual(self.product.standard_price, 12)
 
     def test_completion_uses_weighted_average_cost(self):
         self.product.write(

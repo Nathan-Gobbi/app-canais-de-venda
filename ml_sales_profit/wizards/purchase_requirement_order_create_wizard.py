@@ -2,6 +2,8 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import _, fields, models
 
+from ..models.res_partner import PRODUCT_SUPPLIER_DOMAIN
+
 
 class PurchaseRequirementOrderCreateWizard(models.TransientModel):
     _name = "purchase.requirement.order.create.wizard"
@@ -9,7 +11,7 @@ class PurchaseRequirementOrderCreateWizard(models.TransientModel):
 
     supplier_id = fields.Many2one(
         comodel_name="res.partner",
-        domain="[('is_product_supplier', '=', True)]",
+        domain=PRODUCT_SUPPLIER_DOMAIN,
         help="Leave empty to start an order without a supplier.",
     )
 

@@ -10,12 +10,7 @@
         <field name="model">product.template</field>
         <field name="priority">100</field>
         <field name="arch" type="xml">
-            <list
-                string="Products"
-                default_order="default_code"
-                editable="bottom"
-                open_form_view="1"
-            >
+            <list string="Products" default_order="default_code">
                 <field name="currency_id" column_invisible="True" />
                 <field name="cost_currency_id" column_invisible="True" />
                 <field name="id" column_invisible="True" />
@@ -93,7 +88,10 @@
                         </group>
                     </group>
                     <group name="stock" string="Stock" invisible="ml_is_kit">
-                        <field name="preferred_supplier_id" />
+                        <field
+                            name="preferred_supplier_id"
+                            options="{'no_create': True}"
+                        />
                         <field name="ml_stock_qty" />
                         <field name="ml_min_stock_qty" />
                         <field

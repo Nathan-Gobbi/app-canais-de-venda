@@ -22,10 +22,12 @@ Sales Channels
 
 |badge1| |badge2| |badge3|
 
-This module brings the Mercado Livre sales and account statement
-spreadsheets into Odoo, so you can see how much you sold and how much
-you earned with each product.
+Manage products, listings, stock and sales across channels in Odoo.
 
+- **Direct sales**: create a pending sale, select Direct Sales listings,
+  and confirm it to deduct stock and preserve the sale history.
+- **Reporting month**: direct sales and spreadsheet imports derive the
+  month and year from the sale date. Each import covers one month.
 - **Records**: products with the same columns as a stock spreadsheet
   (SKU, manufacturer code, EAN, NCM, cost, stock, minimum stock, stock
   difference and stock value) and their Mercado Livre listings (Premium
@@ -59,8 +61,8 @@ Configuration
    user gets it on installation.
 2. Go to *Sales Channels > Configuration > Settings* and set the tax
    rate applied over the sale price (6% by default).
-3. Check the transaction types ignored by the statement import in *ML
-   Sales Profit > Configuration > Ignored Transaction Types*.
+3. Check the transaction types ignored by the statement import in *Sales
+   Channels > Configuration > Ignored Transaction Types*.
 4. Make sure the company currency is the Brazilian Real (BRL).
 
 Usage
@@ -68,26 +70,27 @@ Usage
 
 **Load your products**
 
-1. Go to *Sales Channels > Records > Import Stock Spreadsheet* and
-   upload the stock spreadsheet. The sheet ``Estoque`` is read: the
-   first row of each product holds its data and the Premium listing, and
-   the next row with the same SKU holds the Classic listing. A listing
-   that sells multiple units stays below the physical product with an
-   empty ``Produto`` cell, its own SKU (for example ``NG0020_2``), and
-   the optional ``Qtd. por Venda`` column set to ``2``.
-2. Review the products in *Records > Products* and the listings in
-   *Records > Listings*. Both can also be edited directly in Odoo.
+1. Go to *Sales Channels > Imports > Import Stock Spreadsheet*. Download
+   the template, fill in the ``Estoque`` sheet using the ``Exemplo``
+   sheet as a guide, and upload the stock spreadsheet. The first row of
+   each product holds its data and the Premium listing, and the next row
+   with the same SKU holds the Classic listing. A listing that sells
+   multiple units stays below the physical product with an empty
+   ``Produto`` cell, its own SKU (for example ``NG0020_2``), and the
+   optional ``Qtd. por Venda`` column set to ``2``.
+2. Review the products in *Stock > Products* and the listings in *Stock
+   > Listings*. Open a product to edit it in its form.
 
-For a kit made from different products, enable **Is a Kit** below NCM and
-select the physical products in **Kit Products**. Each new product contributes
-one unit. Existing component quantities are preserved. Sales deduct the
-components from stock.
+For a kit made from different products, enable **Is a Kit** below NCM
+and select the physical products in **Kit Products**. Each new product
+contributes one unit. Existing component quantities are preserved. Sales
+deduct the components from stock.
 
 **Analyze your sales**
 
 1. In Mercado Livre, export the sales report of the period.
-2. Go to *Sales Channels > Sales > Sales by Import*, create a record, upload
-   the file and click *Process*.
+2. Go to *Sales Channels > Sales > Sales by Import*, create a record,
+   upload the file and click *Process*.
 3. Check the summary, the sales without a registered listing
    (highlighted in yellow) and click *Download Excel Report* to get the
    spreadsheet.
@@ -112,12 +115,14 @@ do not change stock.
 
 **Prepare purchases**
 
-1. Register contacts in *Records > Suppliers*.
+1. Create a registration type in *Configuration > Registration Types*.
+   In *Records > Contacts*, assign the type and enable **Product
+   Supplier** for contacts you buy from.
 2. Select the preferred supplier and minimum stock on each product.
-3. Go to *Purchases > Purchase Requirement* to review products below
-   minimum stock. Products without a supplier are identified separately.
-4. Click *Generate PDF* to create one purchase section for each
-   supplier.
+3. Go to *Purchases > Purchase Orders* and click *New Purchase Order*.
+   Select a supplier to load its products below minimum stock or leave
+   it blank to add products manually.
+4. Click *Generate PDF* on the draft to print the order.
 
 Known issues / Roadmap
 ======================

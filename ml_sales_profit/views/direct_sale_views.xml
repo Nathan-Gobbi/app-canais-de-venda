@@ -2,11 +2,26 @@
 <!-- Copyright 2026 Nathan Gobbi
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
+    <record id="direct_sale_create_action" model="ir.actions.act_window">
+        <field name="name">Create Sales Order</field>
+        <field name="res_model">sales.channel.direct.sale</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
     <record id="direct_sale_view_list" model="ir.ui.view">
         <field name="name">sales.channel.direct.sale.list</field>
         <field name="model">sales.channel.direct.sale</field>
         <field name="arch" type="xml">
-            <list>
+            <list create="0">
+                <header>
+                    <button
+                        name="%(direct_sale_create_action)d"
+                        string="Create Sales Order"
+                        type="action"
+                        display="always"
+                    />
+                </header>
                 <field name="currency_id" column_invisible="True" />
                 <field name="sale_date" />
                 <field name="reporting_month" />
@@ -27,7 +42,7 @@
         <field name="name">sales.channel.direct.sale.form</field>
         <field name="model">sales.channel.direct.sale</field>
         <field name="arch" type="xml">
-            <form>
+            <form create="0">
                 <header>
                     <button
                         name="action_complete"
@@ -53,7 +68,11 @@
                             name="company_id"
                             readonly="state != 'pending' or line_ids"
                         />
-                        <field name="partner_id" readonly="state != 'pending'" />
+                        <field
+                            name="partner_id"
+                            readonly="state != 'pending'"
+                            options="{'no_create': True}"
+                        />
                         <field name="sale_date" readonly="state != 'pending'" />
                         <field name="reporting_month" />
                     </group>
@@ -115,14 +134,8 @@
     </record>
 
     <record id="direct_sale_action" model="ir.actions.act_window">
-        <field name="name">Direct Sales</field>
+        <field name="name">Sales Orders</field>
         <field name="res_model">sales.channel.direct.sale</field>
         <field name="view_mode">list,form</field>
-    </record>
-
-    <record id="direct_sale_create_action" model="ir.actions.act_window">
-        <field name="name">Create Sale</field>
-        <field name="res_model">sales.channel.direct.sale</field>
-        <field name="view_mode">form</field>
     </record>
 </odoo>

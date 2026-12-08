@@ -10,6 +10,7 @@
                 <group>
                     <field
                         name="supplier_id"
+                        options="{'no_create': True}"
                         placeholder="Leave empty to create without a supplier"
                     />
                 </group>

@@ -210,6 +210,7 @@ msgstr "Empresas"
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_statement_import__company_id
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_statement_line__company_id
 #: model:ir.model.fields,field_description:ml_sales_profit.field_purchase_requirement_order__company_id
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__company_id
 msgid "Company"
 msgstr "Empresa"
 
@@ -734,6 +735,7 @@ msgstr "As linhas só podem ser removidas enquanto o pedido estiver em rascunho.
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_sale_line__listing_id
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_listing_view_form
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale_line__listing_id
 msgid "Listing"
 msgstr "Anúncio"
 
@@ -943,8 +945,8 @@ msgstr ""
 
 #. module: ml_sales_profit
 #: model:ir.actions.act_window,name:ml_sales_profit.purchase_requirement_report_wizard_action
-#: model:ir.ui.menu,name:ml_sales_profit.menu_purchase_requirement_order_new
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_order_create_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_order_view_list
 msgid "New Purchase Order"
 msgstr "Novo pedido de compra"
 
@@ -1031,8 +1033,8 @@ msgstr "OK"
 #. module: ml_sales_profit
 #. odoo-python
 #: code:addons/ml_sales_profit/models/purchase_requirement_order.py:0
-msgid "Only draft purchase orders can be deleted."
-msgstr "Somente pedidos de compra em rascunho podem ser excluídos."
+msgid "Only draft or in-progress purchase orders can be deleted."
+msgstr "Somente pedidos de compra em rascunho ou em andamento podem ser excluídos."
 
 #. module: ml_sales_profit
 #. odoo-python
@@ -1043,8 +1045,8 @@ msgstr "Somente pedidos em andamento podem ser concluídos."
 #. module: ml_sales_profit
 #. odoo-python
 #: code:addons/ml_sales_profit/models/purchase_requirement_order.py:0
-msgid "Only orders in progress can be printed."
-msgstr "Somente pedidos em andamento podem ser impressos."
+msgid "Only draft or in-progress purchase orders can be printed."
+msgstr "Somente pedidos de compra em rascunho ou em andamento podem ser impressos."
 
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_purchase_requirement_order_line__order_id
@@ -1226,19 +1228,6 @@ msgid "Products"
 msgstr "Produtos"
 
 #. module: ml_sales_profit
-#: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_stock_import_wizard_view_form
-msgid ""
-"Products are matched by SKU and listings by SKU and type:\n"
-"                    existing records are updated and new ones are created. "
-"Tax and\n"
-"                    profit are computed by Odoo."
-msgstr ""
-"Os produtos são encontrados pelo SKU e os anúncios pelo SKU e tipo:\n"
-"                    os existentes são atualizados e os novos são criados. "
-"Imposto e\n"
-"                    lucro são calculados pelo Odoo."
-
-#. module: ml_sales_profit
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.res_config_settings_view_form
 msgid "Profit"
 msgstr "Lucro"
@@ -1263,9 +1252,11 @@ msgstr "Comprar"
 #. module: ml_sales_profit
 #. odoo-python
 #: code:addons/ml_sales_profit/wizards/purchase_requirement_order_create_wizard.py:0
+#: model:ir.actions.report,name:ml_sales_profit.action_purchase_requirement_draft_report
 #: model:ir.actions.report,name:ml_sales_profit.action_purchase_requirement_report
 #: model:ir.model,name:ml_sales_profit.model_purchase_requirement_order
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_order_view_form
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_draft_report
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_report
 msgid "Purchase Order"
 msgstr "Pedido de compra"
@@ -1307,6 +1298,7 @@ msgstr "Compras"
 
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_purchase_requirement_order_line__quantity
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale_line__quantity
 msgid "Quantity"
 msgstr "Quantidade"
 
@@ -1357,11 +1349,6 @@ msgstr "Cadastre o seu primeiro anúncio"
 #: model_terms:ir.actions.act_window,help:ml_sales_profit.product_template_action
 msgid "Register your first product"
 msgstr "Cadastre o seu primeiro produto"
-
-#. module: ml_sales_profit
-#: model_terms:ir.actions.act_window,help:ml_sales_profit.res_partner_supplier_action
-msgid "Register your first supplier"
-msgstr "Cadastre seu primeiro fornecedor"
 
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_import_mixin__report_file
@@ -1421,6 +1408,7 @@ msgstr "Origem da receita"
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_line_view_search
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.product_template_view_form
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.product_template_view_list
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_draft_report
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_report
 msgid "SKU"
 msgstr "SKU"
@@ -1433,6 +1421,7 @@ msgstr "Venda"
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_sale_line__sale_date
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_line_view_search
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__sale_date
 msgid "Sale Date"
 msgstr "Data da venda"
 
@@ -1456,6 +1445,7 @@ msgstr "Preço de venda multiplicado pela alíquota definida nas configurações
 #: code:addons/ml_sales_profit/models/ml_sale_import.py:0
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_sale_import__line_ids
 #: model:ir.ui.menu,name:ml_sales_profit.menu_sale_analysis
+#: model:ir.ui.menu,name:ml_sales_profit.menu_sales
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_import_view_form
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_line_view_list
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_line_view_search
@@ -1522,6 +1512,7 @@ msgstr "Iniciar pedido"
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_statement_import__state
 #: model:ir.model.fields,field_description:ml_sales_profit.field_purchase_requirement_order__state
 #: model:ir.model.fields,field_description:ml_sales_profit.field_purchase_requirement_order_line__order_state
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__state
 msgid "State"
 msgstr "Situação"
 
@@ -1570,6 +1561,7 @@ msgstr ""
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_product_product__ml_stock_qty
 #: model:ir.model.fields,field_description:ml_sales_profit.field_product_template__ml_stock_qty
+#: model:ir.ui.menu,name:ml_sales_profit.menu_stock
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.product_template_view_form
 msgid "Stock"
 msgstr "Estoque"
@@ -1607,6 +1599,7 @@ msgstr "Planilha de estoque importada"
 
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_purchase_requirement_order_line__subtotal
+#: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale_line__subtotal
 msgid "Subtotal"
 msgstr ""
 
@@ -1620,6 +1613,7 @@ msgstr "Resumo"
 #: model:ir.model.fields,field_description:ml_sales_profit.field_purchase_requirement_order_create_wizard__supplier_id
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_order_view_form
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_order_view_search
+#: model:ir.model.fields.selection,name:ml_sales_profit.selection__res_partner_category__ml_registration_kind__supplier
 msgid "Supplier"
 msgstr "Fornecedor"
 
@@ -1628,19 +1622,6 @@ msgstr "Fornecedor"
 #: model:ir.model.fields,help:ml_sales_profit.field_product_template__preferred_supplier_id
 msgid "Supplier that should receive the purchase requirement for this product."
 msgstr "Fornecedor que deve receber a necessidade de compra deste produto."
-
-#. module: ml_sales_profit
-#: model:ir.actions.act_window,name:ml_sales_profit.res_partner_supplier_action
-#: model:ir.ui.menu,name:ml_sales_profit.menu_suppliers
-msgid "Suppliers"
-msgstr "Fornecedores"
-
-#. module: ml_sales_profit
-#: model_terms:ir.actions.act_window,help:ml_sales_profit.res_partner_supplier_action
-msgid "Suppliers can be assigned to products and grouped in purchase reports."
-msgstr ""
-"Fornecedores podem ser vinculados aos produtos e agrupados nos relatórios de "
-"compra."
 
 #. module: ml_sales_profit
 #. odoo-python
@@ -1839,19 +1820,23 @@ msgstr "Envie a planilha antes de processar."
 
 #. module: ml_sales_profit
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_stock_import_wizard_view_form
-msgid ""
-"Upload your stock spreadsheet (.xlsx). The sheet named\n"
-"                    <b>Estoque</b> is read with the columns SKU, Produto, "
-"Código,\n"
-"                    EAN, NCM, Custo, Tipo, Venda, V. Liquido, Embalagem, "
-"Estoque and\n"
-"                    Diferença Estoque."
-msgstr ""
-"Envie a sua planilha de estoque (.xlsx). A aba <b>Estoque</b> é\n"
-"                    lida com as colunas SKU, Produto, Código, EAN, NCM, "
-"Custo, Tipo,\n"
-"                    Venda, V. Liquido, Embalagem, Estoque e Diferença "
-"Estoque."
+msgid "Download the template, fill in the Estoque sheet, and upload the .xlsx file. The Exemplo sheet shows how to fill it in."
+msgstr "Baixe o modelo, preencha a aba Estoque e envie o arquivo .xlsx. A aba Exemplo mostra como preencher."
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_stock_import_wizard_view_form
+msgid "Download stock template"
+msgstr "Baixar modelo de estoque"
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_stock_import_wizard_view_form
+msgid "Odoo updates products by SKU and listings by SKU and type. Tax and profit are calculated automatically."
+msgstr "O Odoo atualiza os produtos pelo SKU e os anúncios pelo SKU e tipo. O imposto e o lucro são calculados automaticamente."
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_stock_import_wizard_view_form
+msgid "A row without Produto adds a listing to the product above. Use Qtd. por Venda to specify how many units the listing deducts from stock per sale."
+msgstr "Uma linha sem Produto adiciona um anúncio ao produto acima. Use Qtd. por Venda para informar quantas unidades o anúncio baixa do estoque em cada venda."
 
 #. module: ml_sales_profit
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_listing_view_form
@@ -2047,8 +2032,6 @@ msgstr "As vendas deste kit deduzem as quantidades acima dos estoques dos compon
 
 #. module: ml_sales_profit
 #: model:ml.marketplace,name:ml_sales_profit.marketplace_direct_sales
-#: model:ir.actions.act_window,name:ml_sales_profit.direct_sale_action
-#: model:ir.ui.menu,name:ml_sales_profit.menu_direct_sales
 msgid "Direct Sales"
 msgstr "Venda Direta"
 
@@ -2102,20 +2085,27 @@ msgstr "Canais de Venda"
 #: model:ir.model.fields,field_description:ml_sales_profit.field_ml_sale_line__reporting_month
 #: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__reporting_month
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_search
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.ml_sale_import_view_search
 msgid "Reporting Month"
 msgstr "Competência"
-
-#. module: ml_sales_profit
-#: model:ir.actions.act_window,name:ml_sales_profit.direct_sale_create_action
-#: model:ir.ui.menu,name:ml_sales_profit.menu_direct_sale_create
-msgid "Create Sale"
-msgstr "Criar venda"
 
 #. module: ml_sales_profit
 #: model:ir.ui.menu,name:ml_sales_profit.menu_sale_imports
 #: model:ir.actions.act_window,name:ml_sales_profit.ml_sale_import_action
 msgid "Sales by Import"
 msgstr "Vendas por importação"
+
+#. module: ml_sales_profit
+#: model:ir.actions.act_window,name:ml_sales_profit.direct_sale_create_action
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_list
+msgid "Create Sales Order"
+msgstr "Criar pedido de venda"
+
+#. module: ml_sales_profit
+#: model:ir.actions.act_window,name:ml_sales_profit.direct_sale_action
+#: model:ir.ui.menu,name:ml_sales_profit.menu_direct_sales
+msgid "Sales Orders"
+msgstr "Pedidos de venda"
 
 #. module: ml_sales_profit
 #: model_terms:ir.ui.view,arch_db:ml_sales_profit.direct_sale_view_form
@@ -2151,6 +2141,7 @@ msgstr "Concluída"
 
 #. module: ml_sales_profit
 #: model:ir.model.fields,field_description:ml_sales_profit.field_sales_channel_direct_sale__partner_id
+#: model:ir.model.fields.selection,name:ml_sales_profit.selection__res_partner_category__ml_registration_kind__customer
 msgid "Customer"
 msgstr "Cliente"
 
@@ -2237,3 +2228,53 @@ msgstr "Produtos do kit"
 #: model:ir.model.fields,help:ml_sales_profit.field_product_template__ml_kit_component_product_ids
 msgid "Each selected product contributes one unit to the kit."
 msgstr "Cada produto selecionado contribui com uma unidade para o kit."
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_draft_report
+#: model:ir.model.fields,field_description:ml_sales_profit.field_res_partner_category__ml_registration_code
+msgid "Code"
+msgstr "Código"
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_draft_report
+msgid "Order Quantity"
+msgstr "Quantidade do pedido"
+
+#. module: ml_sales_profit
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.purchase_requirement_draft_report
+msgid "Product Name"
+msgstr "Nome do produto"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_res_partner__ml_registration_type_id
+#: model_terms:ir.ui.view,arch_db:ml_sales_profit.res_partner_contacts_view_search
+msgid "Registration Type"
+msgstr "Tipo de registro"
+
+#. module: ml_sales_profit
+#: model:ir.actions.act_window,name:ml_sales_profit.registration_type_action
+#: model:ir.ui.menu,name:ml_sales_profit.menu_registration_types
+msgid "Registration Types"
+msgstr "Tipos de registro"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields,field_description:ml_sales_profit.field_res_partner_category__ml_registration_kind
+msgid "Classification"
+msgstr "Classificação"
+
+#. module: ml_sales_profit
+#: model:ir.actions.act_window,name:ml_sales_profit.res_partner_contacts_action
+#: model:ir.ui.menu,name:ml_sales_profit.menu_contacts
+msgid "Contacts"
+msgstr "Contatos"
+
+#. module: ml_sales_profit
+#: model:ir.model.fields.selection,name:ml_sales_profit.selection__res_partner_category__ml_registration_kind__other
+msgid "Other"
+msgstr "Outro"
+
+#. module: ml_sales_profit
+#. odoo-python
+#: code:addons/ml_sales_profit/models/res_partner.py:0
+msgid "Select a registration type."
+msgstr "Selecione um tipo de registro."

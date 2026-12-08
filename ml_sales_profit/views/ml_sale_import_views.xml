@@ -188,6 +188,13 @@
                     string="With Sales Without Listing"
                     domain="[('not_found_count', '&gt;', 0)]"
                 />
+                <group>
+                    <filter
+                        name="group_reporting_month"
+                        string="Reporting Month"
+                        context="{'group_by': 'reporting_month'}"
+                    />
+                </group>
             </search>
         </field>
     </record>
@@ -196,6 +203,7 @@
         <field name="name">Sales by Import</field>
         <field name="res_model">ml.sale.import</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_reporting_month': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Import a sales report</p>
             <p>

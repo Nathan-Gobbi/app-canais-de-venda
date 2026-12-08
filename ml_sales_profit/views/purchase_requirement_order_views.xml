@@ -7,6 +7,14 @@
         <field name="model">purchase.requirement.order</field>
         <field name="arch" type="xml">
             <list string="Purchase Orders" create="0" default_order="id desc">
+                <header>
+                    <button
+                        name="%(purchase_requirement_report_wizard_action)d"
+                        string="New Purchase Order"
+                        type="action"
+                        display="always"
+                    />
+                </header>
                 <field name="currency_id" column_invisible="True" />
                 <field name="name" />
                 <field name="order_date" />
@@ -27,7 +35,7 @@
         <field name="name">purchase.requirement.order.form</field>
         <field name="model">purchase.requirement.order</field>
         <field name="arch" type="xml">
-            <form string="Purchase Order">
+            <form string="Purchase Order" create="0">
                 <header>
                     <button
                         name="action_start"
@@ -41,7 +49,7 @@
                         string="Generate PDF"
                         type="object"
                         class="btn-primary"
-                        invisible="state != 'progress'"
+                        invisible="state not in ('draft', 'progress')"
                     />
                     <button
                         name="action_done"
@@ -68,7 +76,11 @@
                     </div>
                     <group>
                         <group string="Supplier">
-                            <field name="supplier_id" readonly="state != 'draft'" />
+                            <field
+                                name="supplier_id"
+                                readonly="state != 'draft'"
+                                options="{'no_create': True}"
+                            />
                         </group>
                         <group string="Order">
                             <field name="order_date" readonly="state != 'draft'" />
@@ -91,7 +103,7 @@
                                     <field name="current_stock_qty" readonly="True" />
                                     <field name="minimum_stock_qty" readonly="True" />
                                     <field name="quantity" />
-                                    <field name="unit_cost" readonly="True" />
+                                    <field name="unit_cost" />
                                     <field
                                         name="subtotal"
                                         readonly="True"

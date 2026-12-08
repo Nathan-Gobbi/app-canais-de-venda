@@ -3,6 +3,8 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
+from .res_partner import PRODUCT_SUPPLIER_DOMAIN
+
 
 class ProductTemplate(models.Model):
     _inherit = "product.template"
@@ -54,7 +56,7 @@ class ProductTemplate(models.Model):
     preferred_supplier_id = fields.Many2one(
         comodel_name="res.partner",
         string="Preferred Supplier",
-        domain="[('is_product_supplier', '=', True)]",
+        domain=PRODUCT_SUPPLIER_DOMAIN,
         help="Supplier that should receive the purchase requirement for this product.",
     )
     purchase_requirement_qty = fields.Float(

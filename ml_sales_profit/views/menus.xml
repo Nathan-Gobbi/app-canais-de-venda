@@ -5,73 +5,43 @@
     <menuitem
         id="menu_root"
         name="Sales Channels"
+        action="product_template_action"
         web_icon="ml_sales_profit,static/description/icon.png"
         groups="group_ml_manager"
         sequence="30"
     />
 
-    <menuitem id="menu_records" name="Records" parent="menu_root" sequence="10" />
+    <menuitem id="menu_stock" name="Stock" parent="menu_root" sequence="10" />
     <menuitem
         id="menu_products"
         name="Products"
-        parent="menu_records"
+        parent="menu_stock"
         action="product_template_action"
         sequence="10"
     />
     <menuitem
         id="menu_listings"
         name="Listings"
-        parent="menu_records"
+        parent="menu_stock"
         action="ml_listing_action"
         sequence="20"
     />
-    <menuitem
-        id="menu_suppliers"
-        name="Suppliers"
-        parent="menu_records"
-        action="res_partner_supplier_action"
-        sequence="25"
-    />
-    <menuitem
-        id="menu_stock_import"
-        name="Import Stock Spreadsheet"
-        parent="menu_records"
-        action="ml_stock_import_wizard_action"
-        sequence="30"
-    />
-
-    <menuitem id="menu_sales" name="Sales" parent="menu_root" sequence="15" />
-    <menuitem
-        id="menu_direct_sale_create"
-        name="Create Sale"
-        parent="menu_sales"
-        action="direct_sale_create_action"
-        sequence="10"
-    />
+    <menuitem id="menu_sales" name="Sales" parent="menu_root" sequence="20" />
     <menuitem
         id="menu_direct_sales"
-        name="Direct Sales"
+        name="Sales Orders"
         parent="menu_sales"
         action="direct_sale_action"
-        sequence="20"
+        sequence="10"
     />
-    <menuitem id="menu_imports" name="Imports" parent="menu_root" sequence="20" />
     <menuitem
         id="menu_sale_imports"
         name="Sales by Import"
         parent="menu_sales"
         action="ml_sale_import_action"
-        sequence="10"
-    />
-    <menuitem
-        id="menu_statement_imports"
-        name="Statements"
-        parent="menu_imports"
-        action="ml_statement_import_action"
         sequence="20"
     />
-
-    <menuitem id="menu_purchases" name="Purchases" parent="menu_root" sequence="25" />
+    <menuitem id="menu_purchases" name="Purchases" parent="menu_root" sequence="30" />
     <menuitem
         id="menu_purchase_requirement_report"
         name="Purchase Orders"
@@ -79,15 +49,32 @@
         action="purchase_requirement_order_action"
         sequence="10"
     />
+    <menuitem id="menu_records" name="Records" parent="menu_root" sequence="35" />
     <menuitem
-        id="menu_purchase_requirement_order_new"
-        name="New Purchase Order"
-        parent="menu_purchases"
-        action="purchase_requirement_report_wizard_action"
-        sequence="20"
+        id="menu_contacts"
+        name="Contacts"
+        parent="menu_records"
+        action="res_partner_contacts_action"
+        sequence="40"
     />
 
-    <menuitem id="menu_analysis" name="Analysis" parent="menu_root" sequence="30" />
+    <menuitem id="menu_imports" name="Imports" parent="menu_root" sequence="40" />
+    <menuitem
+        id="menu_statement_imports"
+        name="Statements"
+        parent="menu_imports"
+        action="ml_statement_import_action"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_stock_import"
+        name="Import Stock Spreadsheet"
+        parent="menu_imports"
+        action="ml_stock_import_wizard_action"
+        sequence="30"
+    />
+
+    <menuitem id="menu_analysis" name="Analysis" parent="menu_root" sequence="50" />
     <menuitem
         id="menu_sale_analysis"
         name="Sales"
@@ -107,7 +94,7 @@
         id="menu_configuration"
         name="Configuration"
         parent="menu_root"
-        sequence="40"
+        sequence="60"
     />
     <menuitem
         id="menu_settings"
@@ -122,5 +109,13 @@
         parent="menu_configuration"
         action="ml_statement_excluded_type_action"
         sequence="20"
+    />
+    <menuitem
+        id="menu_registration_types"
+        name="Registration Types"
+        parent="menu_configuration"
+        action="registration_type_action"
+        groups="base.group_partner_manager"
+        sequence="30"
     />
 </odoo>

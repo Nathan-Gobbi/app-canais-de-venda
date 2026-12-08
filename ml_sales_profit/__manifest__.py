@@ -29,9 +29,9 @@
         "views/direct_sale_views.xml",
         "views/ml_statement_views.xml",
         "views/res_config_settings_views.xml",
-        "views/purchase_requirement_order_views.xml",
         "wizards/ml_stock_import_wizard_views.xml",
         "wizards/purchase_requirement_order_create_wizard_views.xml",
+        "views/purchase_requirement_order_views.xml",
         "views/menus.xml",
     ],
 }

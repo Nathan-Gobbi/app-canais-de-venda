@@ -3,6 +3,8 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from .res_partner import PRODUCT_SUPPLIER_DOMAIN
+
 
 class PurchaseRequirementOrder(models.Model):
     _name = "purchase.requirement.order"
@@ -19,7 +21,7 @@ class PurchaseRequirementOrder(models.Model):
     )
     supplier_id = fields.Many2one(
         comodel_name="res.partner",
-        domain="[('is_product_supplier', '=', True)]",
+        domain=PRODUCT_SUPPLIER_DOMAIN,
         tracking=True,
     )
     order_date = fields.Date(
@@ -87,8 +89,14 @@ class PurchaseRequirementOrder(models.Model):
 
     def action_print(self):
         self.ensure_one()
+        if self.state == "draft":
+            return self.env.ref(
+                "ml_sales_profit.action_purchase_requirement_draft_report"
+            ).report_action(self, config=False)
         if self.state != "progress":
-            raise UserError(_("Only orders in progress can be printed."))
+            raise UserError(
+                _("Only draft or in-progress purchase orders can be printed.")
+            )
         return self.env.ref(
             "ml_sales_profit.action_purchase_requirement_report"
         ).report_action(self)
@@ -122,8 +130,10 @@ class PurchaseRequirementOrder(models.Model):
         return True
 
     def unlink(self):
-        if any(order.state != "draft" for order in self):
-            raise UserError(_("Only draft purchase orders can be deleted."))
+        if any(order.state not in ("draft", "progress") for order in self):
+            raise UserError(
+                _("Only draft or in-progress purchase orders can be deleted.")
+            )
         return super().unlink()
 
 
