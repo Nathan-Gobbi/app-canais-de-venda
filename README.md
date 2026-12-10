@@ -99,9 +99,14 @@ invoke test --modules=ml_sales_profit   # roda os testes
 ```
 
 Acesse http://localhost:18069 (usuário `admin`, senha `admin`). Em qualquer outra
-instalação do Odoo 18, basta colocar a pasta `ml_sales_profit` no `addons_path` e
-instalar o app **Canais de Venda**. A única dependência Python é o `openpyxl`, que já
-vem com o Odoo.
+instalação do Odoo 18, adicione ao `addons_path` a pasta que contém o addon
+`ml_sales_profit`, instale as dependências de `requirements.txt` no ambiente Python
+do Odoo e atualize a lista de aplicativos. Em seguida, instale **Canais de Venda**.
+
+O comando `invoke resetdb` recria o banco de desenvolvimento. Use um banco separado para
+conferir os exemplos.
+
+[Documentação do módulo](ml_sales_profit/README.rst)
 
 ## Testando com as planilhas de exemplo
 
